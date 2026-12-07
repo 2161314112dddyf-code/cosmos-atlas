@@ -1,0 +1,46 @@
+{
+  "run_id": "0cdf3452323d49a1a09c061466a7d64a",
+  "executed_at": "2026-10-26T09:10:37.659384+00:00",
+  "release_id": "r-75ed3c9c51d84cde",
+  "hardware": "Windows-11-10.0.26200-SP0; 32 logical CPUs; 34049155072 bytes RAM",
+  "software": {
+    "duckdb": "1.4.4",
+    "pyarrow": "23.0.1",
+    "astropy": "7.2.0",
+    "pyspark": "4.1.1"
+  },
+  "record_count": 2103732,
+  "query_definition": "G and valid sky; RA x sin(Dec) L0 counts; Raw FITS projects only objtype/ra/dec in 50,000-row batches, Silver uses predicate/projection pushdown; API TestClient in-process, no browser/network timing",
+  "results_equal": true,
+  "cache_label": "OS cache not cleared; 5 sequential runs per storage path; API 1 warmup + 30; peak memory is process RSS sampled every 50 ms, includes baseline/imports and retained allocator memory, not incremental allocation",
+  "measurements": [
+    {
+      "engine": "raw_fits",
+      "repetitions": 5,
+      "median_ms": 2258.7141999974847,
+      "p95_ms": null,
+      "peak_memory_bytes": 1331503104
+    },
+    {
+      "engine": "silver_parquet",
+      "repetitions": 5,
+      "median_ms": 133.04690000222763,
+      "p95_ms": null,
+      "peak_memory_bytes": 108060672
+    },
+    {
+      "engine": "gold_parquet",
+      "repetitions": 5,
+      "median_ms": 16.89299999998184,
+      "p95_ms": null,
+      "peak_memory_bytes": 93741056
+    },
+    {
+      "engine": "api",
+      "repetitions": 30,
+      "median_ms": 230.57805000098597,
+      "p95_ms": 253.4246749995873,
+      "peak_memory_bytes": 112254976
+    }
+  ]
+}

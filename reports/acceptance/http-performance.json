@@ -1,0 +1,62 @@
+{
+  "executed_at": "2026-10-26T08:19:23.894589+00:00",
+  "release_id": "r-75ed3c9c51d84cde",
+  "scope": "Actual loopback HTTP; one warmup + 30 sequential requests per case; OS cache not cleared; no parallel workload intentionally launched by this probe",
+  "results": [
+    {
+      "route": "overview",
+      "parameters": {},
+      "repetitions": 30,
+      "median_ms": 3.4,
+      "p95_ms": 3.97,
+      "target_p95_ms": 1500,
+      "maximum_decoded_response_bytes": 688,
+      "target_passed": true
+    },
+    {
+      "route": "galaxies/sky",
+      "parameters": {
+        "view": "cells",
+        "level": "L0"
+      },
+      "repetitions": 30,
+      "median_ms": 243.34,
+      "p95_ms": 288.69,
+      "target_p95_ms": 2000,
+      "maximum_decoded_response_bytes": 599992,
+      "target_passed": true
+    },
+    {
+      "route": "galaxies",
+      "parameters": {
+        "page_size": 20
+      },
+      "repetitions": 30,
+      "median_ms": 516.39,
+      "p95_ms": 639.83,
+      "target_p95_ms": 1000,
+      "maximum_decoded_response_bytes": 18198,
+      "target_passed": true
+    },
+    {
+      "route": "galaxies/000001eab7c121d0c415adf10fb6d9e0478878dad41875a750c4e523cc23e903",
+      "parameters": {},
+      "repetitions": 30,
+      "median_ms": 72.34,
+      "p95_ms": 78.14,
+      "target_p95_ms": 1000,
+      "maximum_decoded_response_bytes": 1307,
+      "target_passed": true
+    },
+    {
+      "route": "observatory",
+      "parameters": {},
+      "repetitions": 30,
+      "median_ms": 1420.48,
+      "p95_ms": 1482.59,
+      "target_p95_ms": null,
+      "maximum_decoded_response_bytes": 788551,
+      "target_passed": null
+    }
+  ]
+}

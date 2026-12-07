@@ -1,0 +1,52 @@
+.ot-atlas {--ot-line:#304549;--ot-soft:#9cb1b5;background:#0b151b;color:#e6eeea;padding:clamp(17px,2.8vw,40px);border:1px solid #314146;border-radius:12px;min-width:0;overflow:hidden;color-scheme:dark}
+.ot-heading {display:flex;align-items:flex-end;justify-content:space-between;gap:15px;padding-bottom:19px;border-bottom:1px solid var(--ot-line)}
+.ot-heading h1 {margin:2px 0 0;font:500 clamp(32px,4.2vw,65px)/1.2 Georgia,'Songti SC',SimSun,serif;color:#f4e9d9}
+.ot-heading p,.ot-comparator p,.ot-atlas footer p {margin:0;color:var(--ot-soft);font-size:13px;line-height:1.7}
+.ot-heading div p {font:600 10px/1.5 Consolas,monospace;color:#d8bf92;letter-spacing:.14em}
+.ot-controls {display:flex;align-items:center;flex-wrap:wrap;gap:13px 22px;padding:16px 0}
+.ot-controls label,.ot-list {display:flex;align-items:center;gap:8px;color:#a9babb;font-size:13px}
+.ot-atlas select,.ot-atlas input,.ot-atlas button {font:inherit;color:#e2e9e4;background:#132228;border:1px solid var(--ot-line);border-radius:4px;min-width:0}
+.ot-atlas select {padding:6px 8px;max-width:100%}
+.ot-atlas button {cursor:pointer}
+.ot-atlas button:disabled {opacity:.45;cursor:default}
+.ot-atlas :focus-visible {outline:2px solid #ffd593;outline-offset:2px}
+.ot-form {display:flex;gap:5px;align-items:center}
+.ot-form input {max-width:100px;padding:5px;font-size:13px}
+.ot-form button,.ot-status button {padding:5px 9px;font-size:13px}
+.ot-columns {display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,1fr);align-items:stretch;border:1px solid var(--ot-line);border-radius:6px;overflow:hidden}
+.ot-plate {position:relative;background:#081319;padding:12px;min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+.ot-meta,.ot-scale {display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font:11px/1.5 Consolas,'Microsoft YaHei',monospace;color:#a4b6b4}
+.ot-meta span:first-child {color:#d6d1ae}
+.ot-scope {display:block;width:100%;max-height:580px;min-height:220px}
+.ot-scope text {font:12px Consolas,monospace;fill:#b4c9c6}
+.ot-scope text.ot-ruler {fill:#e4c991;font-size:11px}
+.ot-scope text.ot-namelabel {font-size:12px;paint-order:stroke;stroke:#0b171e;stroke-width:3px}
+.ot-mark {cursor:crosshair}
+.ot-mark:hover>circle:first-of-type {stroke:#fff0d5;stroke-width:2;fill:#e6c698}
+.ot-scale b {color:#f7ecd7}
+.ot-scale div {display:flex;gap:4px}
+.ot-scale button {display:grid;place-content:center;width:31px;height:28px}
+.ot-status {position:absolute;inset:40% 15% auto;text-align:center;font-size:14px;color:#e6e1d6;padding:12px;background:#142026e8;border:1px solid #526269;border-radius:6px}
+.ot-status button {margin-left:5px}
+.ot-comparator {background:#101e24;border-left:1px solid var(--ot-line);padding:clamp(13px,2vw,25px);min-width:0}
+.ot-comparator h2 {font:500 clamp(21px,2.4vw,34px)/1.25 Georgia,SimSun,serif;margin:0 0 6px;color:#f0e6d4}
+.ot-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0 14px;gap:12px}
+.ot-pair article {min-width:0;border-top:1px solid var(--ink);padding:10px 0 0}
+.ot-pair button.ot-slot {border-color:#536266;color:var(--ink);padding:3px 10px;font:13px Consolas,monospace}
+.ot-pair .ot-slot[aria-pressed=true] {border-color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+.ot-pair svg {display:block;width:100%;max-height:122px}
+.ot-pair h3 {font:500 clamp(16px,2.2vw,26px)/1.24 Georgia,SimSun,serif;color:var(--ink);margin:2px 0 8px;overflow-wrap:anywhere}
+.ot-pair dl {margin:0 0 10px;font:12px/1.6 Consolas,'Microsoft YaHei',monospace}
+.ot-pair dl div {display:flex;justify-content:space-between;align-items:baseline;gap:4px;border-bottom:1px solid #273a40;padding:4px 0;flex-wrap:wrap}
+.ot-pair dt {color:#a5b3b5}
+.ot-pair dd {margin:0;color:#e2e5dd}
+.ot-pair a {display:flex;align-items:center;gap:2px;font-size:12px;color:var(--ink);padding:2px 0}
+.ot-pair a svg {width:13px}
+.ot-pair button.ot-recenter {color:var(--ink);padding:3px 7px;margin:0 0 4px;font-size:12px}
+.ot-list {flex-direction:column;align-items:stretch;gap:5px}
+.ot-comparator p.ot-count {font-size:11px;margin-top:7px}
+.ot-atlas footer {display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:13px 0 0;flex-wrap:wrap}
+.ot-atlas footer p {max-width:900px;font-size:12px}
+.ot-atlas footer a {color:#a8d8d1;font-size:12px}
+@media(max-width:960px){.ot-columns {grid-template-columns:minmax(0,1.3fr) minmax(220px,1fr)}}
+@media(max-width:750px){.ot-columns {grid-template-columns:1fr}.ot-comparator {border-left:0;border-top:1px solid var(--ot-line)}.ot-heading {align-items:flex-start;flex-direction:column;gap:4px}.ot-pair svg {max-height:94px}.ot-plate {padding:8px}.ot-scope {max-height:420px}.ot-controls {gap:8px}.ot-atlas {padding:14px}.ot-scope text.ot-namelabel {font-size:16px}}

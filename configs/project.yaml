@@ -1,0 +1,103 @@
+schema_version: 1
+project:
+  name: cosmos_atlas
+  timezone: UTC
+  mode: real
+  data_root: ./data
+  reports_root: ./reports
+sources:
+  ned_lvs:
+    metadata_url: https://ned.ipac.caltech.edu/NED::LVS/
+    fallback_download_url: https://ned.ipac.caltech.edu/NED::LVS/fits/Current/
+    allowed_hosts: [ned.ipac.caltech.edu, vo.ned.ipac.caltech.edu]
+    concurrency: 1
+    wait_after_response_seconds: 1.1
+    user_agent: COSMOS-ATLAS-Course-Collector/1.0
+    retry_max: 5
+    connect_timeout_seconds: 20
+    read_timeout_seconds: 120
+    stream_chunk_bytes: 1048576
+    check_update_days: 7
+    resume_requires_validator: true
+    automatic_ned_images: false
+    local_input_fits: null
+  exoplanets:
+    tap_url: https://exoplanetarchive.ipac.caltech.edu/TAP
+    table: pscomppars
+    format: votable
+    sync_mode: full_snapshot
+    concurrency: 1
+    wait_after_response_seconds: 1.1
+    require_count_before_after_match: true
+    reject_query_overflow: true
+    local_input_votable: null
+parser:
+  fits_batch_rows: 50000
+  preserve_raw_schema: true
+  preserve_all_ned_columns_in_bronze: true
+  preserve_nulls: true
+  quality_aliases:
+    sfr_caution_flag: [ET_flag, SFR_flag]
+  reject_conflicting_aliases: true
+spark:
+  master: local[4]
+  driver_memory: 4g
+  shuffle_partitions: 32
+  adaptive_enabled: true
+  session_timezone: UTC
+  event_log_enabled: true
+storage:
+  format: parquet
+  compression: snappy
+  galaxy_ra_sector_degrees: 30
+  immutable_snapshots: true
+  active_release_file: ./data/active_release.json
+  publish_atomic: true
+  retain_previous_releases: 2
+analysis:
+  default_object_type: G
+  unknown_quality_is_reliable: false
+  redshift_distance_requires_reliable_redshift: true
+  exclude_sfr_caution_by_default: true
+  require_measurement_limit_zero_for_planet_charts: true
+  radius_period_requires_literature_radius: true
+  exclude_calculated_values_from_mass_radius: true
+  mass_radius_default_mass_provenance: true_mass
+  sky_grids:
+    L0: {n_ra: 72, n_sin_dec: 36}
+    L1: {n_ra: 144, n_sin_dec: 72}
+    L2: {n_ra: 288, n_sin_dec: 144}
+  histogram_bins: [20, 40, 80]
+  fixed_sampling_seed: 20261026
+  clipped_density_behavior: null
+duckdb:
+  threads: 2
+  memory_limit: 2GB
+  query_timeout_ms: 10000
+api:
+  bind_host: 127.0.0.1
+  port: 8000
+  require_release_id: true
+  default_page_size: 50
+  max_page_size: 200
+  max_page: 500
+  max_sky_cells: 5000
+  max_points: 20000
+  max_compressed_response_bytes: 3145728
+  query_cache_entries: 128
+  cors_allowed_origins: [http://localhost:5173, http://127.0.0.1:5173]
+ui:
+  default_route: /overview
+  sky_projection: ra_sin_dec_equal_area
+  ra_increases_left: true
+  filter_debounce_ms: 300
+  decorative_particles_inside_charts: false
+  demo_fallback_on_error: false
+  three_dimensional_view: false
+  orbit_animation: false
+  show_data_version: true
+  base_background: '#070B16'
+  panel_background: '#10182A'
+  primary_text: '#E8EEF9'
+  selection: '#74C9F5'
+  planet_accent: '#F2BF77'

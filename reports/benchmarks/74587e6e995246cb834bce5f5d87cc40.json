@@ -1,0 +1,46 @@
+{
+  "run_id": "74587e6e995246cb834bce5f5d87cc40",
+  "executed_at": "2026-10-26T08:19:04.760801+00:00",
+  "release_id": "r-75ed3c9c51d84cde",
+  "hardware": "Windows-11-10.0.26200-SP0; 32 logical CPUs; 34049155072 bytes RAM",
+  "software": {
+    "duckdb": "1.4.4",
+    "pyarrow": "23.0.1",
+    "astropy": "7.2.0",
+    "pyspark": "4.1.1"
+  },
+  "record_count": 2103732,
+  "query_definition": "G and valid sky; RA x sin(Dec) L0 counts; API TestClient in-process, no browser/network timing",
+  "results_equal": true,
+  "cache_label": "OS cache not cleared; 5 sequential runs per storage path; API 1 warmup + 30; peak memory is process RSS sampled every 50 ms, includes baseline/imports and retained allocator memory, not incremental allocation",
+  "measurements": [
+    {
+      "engine": "raw_fits",
+      "repetitions": 5,
+      "median_ms": 47271.01390000098,
+      "p95_ms": null,
+      "peak_memory_bytes": 2504003584
+    },
+    {
+      "engine": "silver_parquet",
+      "repetitions": 5,
+      "median_ms": 130.43109999853186,
+      "p95_ms": null,
+      "peak_memory_bytes": 158023680
+    },
+    {
+      "engine": "gold_parquet",
+      "repetitions": 5,
+      "median_ms": 16.857099999469938,
+      "p95_ms": null,
+      "peak_memory_bytes": 144502784
+    },
+    {
+      "engine": "api",
+      "repetitions": 30,
+      "median_ms": 232.10590000053344,
+      "p95_ms": 264.7697950018482,
+      "peak_memory_bytes": 159498240
+    }
+  ]
+}

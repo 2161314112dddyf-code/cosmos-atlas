@@ -1,0 +1,2313 @@
+{
+  "acquired_start_utc": "2026-10-26T03:17:30.933429+00:00",
+  "acquired_end_utc": "2026-10-26T03:19:11.623335+00:00",
+  "schema": [
+    {
+      "column_name": "st_nrvc",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "st_nspec",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_nnotes",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_ntranspec",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_nespec",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_ndispec",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_pm",
+      "datatype": "double",
+      "unit": "mas/yr"
+    },
+    {
+      "column_name": "sy_pmerr1",
+      "datatype": "double",
+      "unit": "mas/yr"
+    },
+    {
+      "column_name": "sy_pmerr2",
+      "datatype": "double",
+      "unit": "mas/yr"
+    },
+    {
+      "column_name": "sy_pmstr",
+      "datatype": "char",
+      "unit": "mas/yr"
+    },
+    {
+      "column_name": "sy_pm_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_pmra",
+      "datatype": "double",
+      "unit": "mas/yr"
+    },
+    {
+      "column_name": "sy_pmraerr1",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_pmraerr2",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_pmrastr",
+      "datatype": "char",
+      "unit": "mas/yr"
+    },
+    {
+      "column_name": "sy_pmdec",
+      "datatype": "double",
+      "unit": "mas/yr"
+    },
+    {
+      "column_name": "sy_pmdecerr1",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_pmdecerr2",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_pmdecstr",
+      "datatype": "char",
+      "unit": "mas/yr"
+    },
+    {
+      "column_name": "sy_plx",
+      "datatype": "double",
+      "unit": "mas"
+    },
+    {
+      "column_name": "sy_plxerr1",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_plxerr2",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_plxstr",
+      "datatype": "char",
+      "unit": "mas"
+    },
+    {
+      "column_name": "sy_plx_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_dist",
+      "datatype": "double",
+      "unit": "pc"
+    },
+    {
+      "column_name": "sy_disterr1",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_disterr2",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_dist_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_diststr",
+      "datatype": "char",
+      "unit": "pc"
+    },
+    {
+      "column_name": "sy_bmag",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_bmagerr1",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_bmagerr2",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_bmagstr",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_bmag_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_vmag",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_vmagerr1",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_vmagerr2",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_vmag_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_vmagstr",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_jmag",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_jmagerr1",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_jmagerr2",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_jmagstr",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_jmag_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_hmag",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_hmagerr1",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_hmagerr2",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_hmagstr",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_hmag_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_kmag",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_kmagerr1",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_kmagerr2",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_kmagstr",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_kmag_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_umag",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_umagerr1",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_umagerr2",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_umag_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_umagstr",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_rmag",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_rmagerr1",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_rmagerr2",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_rmag_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_rmagstr",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_imag",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_imagerr1",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_imagerr2",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_imag_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_imagstr",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_zmag",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_zmagerr1",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_zmagerr2",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_zmag_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_zmagstr",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_w1mag",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_w1magerr1",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_w1magerr2",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_w1mag_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_w1magstr",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_w2mag",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_w2magerr1",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_w2magerr2",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_w2mag_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_w2magstr",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_w3mag",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_w3magerr1",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_w3magerr2",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_w3mag_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_w3magstr",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_w4mag",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_w4magerr1",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_w4magerr2",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_w4mag_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_w4magstr",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_gmag",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_gmagerr1",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_gmagerr2",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_gmag_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_gmagstr",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_gaiamag",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_gaiamagerr1",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_gaiamagerr2",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_gaiamagstr",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_gaiamag_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_tmag",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_tmagerr1",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_tmagerr2",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_tmagstr",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_tmag_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_controv_flag",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_orbtper_systemref",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_tranmid_systemref",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "st_metratio",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "st_spectype",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_kepmag",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_kepmagerr1",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_kepmagerr2",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_kepmag_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_kepmagstr",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "st_spectype_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "st_rotp",
+      "datatype": "double",
+      "unit": "days"
+    },
+    {
+      "column_name": "st_rotperr1",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "st_rotperr2",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "st_rotplim",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "st_rotpstr",
+      "datatype": "char",
+      "unit": "days"
+    },
+    {
+      "column_name": "st_rotp_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_projobliq",
+      "datatype": "double",
+      "unit": "deg"
+    },
+    {
+      "column_name": "pl_projobliqerr1",
+      "datatype": "double",
+      "unit": "deg"
+    },
+    {
+      "column_name": "pl_projobliqerr2",
+      "datatype": "double",
+      "unit": "deg"
+    },
+    {
+      "column_name": "pl_projobliqlim",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_projobliqstr",
+      "datatype": "char",
+      "unit": "deg"
+    },
+    {
+      "column_name": "pl_projobliq_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "x",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_trueobliq",
+      "datatype": "double",
+      "unit": "deg"
+    },
+    {
+      "column_name": "pl_trueobliqerr1",
+      "datatype": "double",
+      "unit": "deg"
+    },
+    {
+      "column_name": "y",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "z",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_trueobliqerr2",
+      "datatype": "double",
+      "unit": "deg"
+    },
+    {
+      "column_name": "htm20",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "gaia_dr3_id",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "gaia_dr2_id",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_trueobliqlim",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "cb_flag",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_trueobliq_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_trueobliqstr",
+      "datatype": "char",
+      "unit": "deg"
+    },
+    {
+      "column_name": "sy_icmag",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_icmagerr1",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_icmagerr2",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_icmagstr",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_angseplim",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_angsepstr",
+      "datatype": "char",
+      "unit": "mas"
+    },
+    {
+      "column_name": "elat",
+      "datatype": "double",
+      "unit": "deg"
+    },
+    {
+      "column_name": "pl_orbper",
+      "datatype": "double",
+      "unit": "days"
+    },
+    {
+      "column_name": "pl_orbpererr1",
+      "datatype": "double",
+      "unit": "days"
+    },
+    {
+      "column_name": "pl_orbpererr2",
+      "datatype": "double",
+      "unit": "days"
+    },
+    {
+      "column_name": "pl_orbperlim",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_orbper_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "ra_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_orbperstr",
+      "datatype": "char",
+      "unit": "days"
+    },
+    {
+      "column_name": "pl_orblpererr1",
+      "datatype": "double",
+      "unit": "deg"
+    },
+    {
+      "column_name": "pl_orblper",
+      "datatype": "double",
+      "unit": "deg"
+    },
+    {
+      "column_name": "pl_orblpererr2",
+      "datatype": "double",
+      "unit": "deg"
+    },
+    {
+      "column_name": "pl_orblperlim",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_orblperstr",
+      "datatype": "char",
+      "unit": "deg"
+    },
+    {
+      "column_name": "pl_orblper_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_orbsmax",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_orbsmaxerr1",
+      "datatype": "double",
+      "unit": "au"
+    },
+    {
+      "column_name": "pl_orbsmaxerr2",
+      "datatype": "double",
+      "unit": "au"
+    },
+    {
+      "column_name": "pl_orbsmaxlim",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_orbsmax_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_orbsmaxstr",
+      "datatype": "char",
+      "unit": "au"
+    },
+    {
+      "column_name": "pl_orbincl",
+      "datatype": "double",
+      "unit": "deg"
+    },
+    {
+      "column_name": "pl_orbinclerr1",
+      "datatype": "double",
+      "unit": "deg"
+    },
+    {
+      "column_name": "pl_orbinclerr2",
+      "datatype": "double",
+      "unit": "deg"
+    },
+    {
+      "column_name": "pl_orbincllim",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_orbinclstr",
+      "datatype": "char",
+      "unit": "deg"
+    },
+    {
+      "column_name": "pl_orbincl_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_orbtper",
+      "datatype": "double",
+      "unit": "days"
+    },
+    {
+      "column_name": "pl_orbtpererr1",
+      "datatype": "double",
+      "unit": "days"
+    },
+    {
+      "column_name": "pl_orbtpererr2",
+      "datatype": "double",
+      "unit": "days"
+    },
+    {
+      "column_name": "pl_orbtperlim",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_orbtper_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_orbtperstr",
+      "datatype": "char",
+      "unit": "days"
+    },
+    {
+      "column_name": "pl_orbeccen",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_orbeccenerr1",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_orbeccenerr2",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_orbeccenlim",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_orbeccenstr",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_orbeccen_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_eqt",
+      "datatype": "double",
+      "unit": "K"
+    },
+    {
+      "column_name": "pl_eqterr1",
+      "datatype": "double",
+      "unit": "K"
+    },
+    {
+      "column_name": "pl_eqterr2",
+      "datatype": "double",
+      "unit": "K"
+    },
+    {
+      "column_name": "pl_eqtlim",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_eqtstr",
+      "datatype": "char",
+      "unit": "K"
+    },
+    {
+      "column_name": "pl_eqt_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_occdep",
+      "datatype": "double",
+      "unit": "%"
+    },
+    {
+      "column_name": "pl_occdeperr1",
+      "datatype": "double",
+      "unit": "%"
+    },
+    {
+      "column_name": "pl_occdeperr2",
+      "datatype": "double",
+      "unit": "%"
+    },
+    {
+      "column_name": "pl_occdeplim",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_occdep_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_occdepstr",
+      "datatype": "char",
+      "unit": "%"
+    },
+    {
+      "column_name": "pl_insol",
+      "datatype": "double",
+      "unit": "Earth Flux"
+    },
+    {
+      "column_name": "pl_insolerr1",
+      "datatype": "double",
+      "unit": "Earth Flux"
+    },
+    {
+      "column_name": "pl_insolerr2",
+      "datatype": "double",
+      "unit": "Earth Flux"
+    },
+    {
+      "column_name": "pl_insollim",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_insol_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_insolstr",
+      "datatype": "char",
+      "unit": "Earth Flux"
+    },
+    {
+      "column_name": "pl_dens",
+      "datatype": "double",
+      "unit": "g/cm**3"
+    },
+    {
+      "column_name": "pl_denserr1",
+      "datatype": "double",
+      "unit": "g/cm**3"
+    },
+    {
+      "column_name": "pl_denserr2",
+      "datatype": "double",
+      "unit": "g/cm**3"
+    },
+    {
+      "column_name": "pl_denslim",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_densstr",
+      "datatype": "char",
+      "unit": "g/cm**3"
+    },
+    {
+      "column_name": "pl_dens_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_trandep",
+      "datatype": "double",
+      "unit": "%"
+    },
+    {
+      "column_name": "pl_trandeperr1",
+      "datatype": "double",
+      "unit": "%"
+    },
+    {
+      "column_name": "pl_trandeperr2",
+      "datatype": "double",
+      "unit": "%"
+    },
+    {
+      "column_name": "pl_trandeplim",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_trandepstr",
+      "datatype": "char",
+      "unit": "%"
+    },
+    {
+      "column_name": "pl_trandep_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_tranmid",
+      "datatype": "double",
+      "unit": "days"
+    },
+    {
+      "column_name": "pl_tranmiderr1",
+      "datatype": "double",
+      "unit": "days"
+    },
+    {
+      "column_name": "pl_tranmiderr2",
+      "datatype": "double",
+      "unit": "days"
+    },
+    {
+      "column_name": "pl_tranmidlim",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_angsep_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_tranmidstr",
+      "datatype": "char",
+      "unit": "days"
+    },
+    {
+      "column_name": "pl_tranmid_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_trandur",
+      "datatype": "double",
+      "unit": "hours"
+    },
+    {
+      "column_name": "pl_trandurerr1",
+      "datatype": "double",
+      "unit": "hours"
+    },
+    {
+      "column_name": "pl_trandurerr2",
+      "datatype": "double",
+      "unit": "hours"
+    },
+    {
+      "column_name": "pl_trandurlim",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_trandurstr",
+      "datatype": "char",
+      "unit": "hours"
+    },
+    {
+      "column_name": "pl_trandur_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_rvamp",
+      "datatype": "double",
+      "unit": "m/s"
+    },
+    {
+      "column_name": "pl_rvamperr1",
+      "datatype": "double",
+      "unit": "m/s"
+    },
+    {
+      "column_name": "pl_rvamperr2",
+      "datatype": "double",
+      "unit": "m/s"
+    },
+    {
+      "column_name": "pl_rvamplim",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_rvampstr",
+      "datatype": "char",
+      "unit": "m/s"
+    },
+    {
+      "column_name": "pl_rvamp_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_radj",
+      "datatype": "double",
+      "unit": "Jupiter Radius"
+    },
+    {
+      "column_name": "pl_radjerr1",
+      "datatype": "double",
+      "unit": "Jupiter Radius"
+    },
+    {
+      "column_name": "pl_radjerr2",
+      "datatype": "double",
+      "unit": "Jupiter Radius"
+    },
+    {
+      "column_name": "pl_radjlim",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_radjstr",
+      "datatype": "char",
+      "unit": "Jupiter Radius"
+    },
+    {
+      "column_name": "pl_radj_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_rade",
+      "datatype": "double",
+      "unit": "Earth Radius"
+    },
+    {
+      "column_name": "pl_radeerr1",
+      "datatype": "double",
+      "unit": "Earth Radius"
+    },
+    {
+      "column_name": "pl_radeerr2",
+      "datatype": "double",
+      "unit": "Earth Radius"
+    },
+    {
+      "column_name": "pl_radelim",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_radestr",
+      "datatype": "char",
+      "unit": "Earth Radius"
+    },
+    {
+      "column_name": "pl_rade_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_ratror",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_ratrorerr1",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_ratrorerr2",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_ratrorlim",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_ratrorstr",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_ratror_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_ratdor",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_ratdorerr1",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_ratdorerr2",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_ratdorlim",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_ratdor_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_ratdorstr",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_imppar",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_impparerr1",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_impparerr2",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_impparlim",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_impparstr",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_imppar_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_bmassj",
+      "datatype": "double",
+      "unit": "Jupiter Mass"
+    },
+    {
+      "column_name": "pl_bmassjerr1",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_bmassjerr2",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_bmassjlim",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_bmassjstr",
+      "datatype": "char",
+      "unit": "Jupiter Mass"
+    },
+    {
+      "column_name": "pl_bmassj_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_bmasse",
+      "datatype": "double",
+      "unit": "Earth Mass"
+    },
+    {
+      "column_name": "pl_bmasseerr1",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_bmasseerr2",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_bmasselim",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_bmassestr",
+      "datatype": "char",
+      "unit": "Earth Mass"
+    },
+    {
+      "column_name": "pl_name",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_letter",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "hostname",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "hd_name",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "hip_name",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "tic_id",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "disc_pubdate",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "disc_year",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "discoverymethod",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "disc_locale",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "disc_facility",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "disc_instrument",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "disc_telescope",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "disc_refname",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "ra",
+      "datatype": "double",
+      "unit": "deg"
+    },
+    {
+      "column_name": "rastr",
+      "datatype": "char",
+      "unit": "sexagesimal"
+    },
+    {
+      "column_name": "dec",
+      "datatype": "double",
+      "unit": "deg"
+    },
+    {
+      "column_name": "decstr",
+      "datatype": "char",
+      "unit": "sexagesimal"
+    },
+    {
+      "column_name": "glon",
+      "datatype": "double",
+      "unit": "deg"
+    },
+    {
+      "column_name": "glat",
+      "datatype": "double",
+      "unit": "deg"
+    },
+    {
+      "column_name": "pl_angsep",
+      "datatype": "double",
+      "unit": "mas"
+    },
+    {
+      "column_name": "pl_angseperr1",
+      "datatype": "double",
+      "unit": "mas"
+    },
+    {
+      "column_name": "pl_angseperr2",
+      "datatype": "double",
+      "unit": "mas"
+    },
+    {
+      "column_name": "elon",
+      "datatype": "double",
+      "unit": "deg"
+    },
+    {
+      "column_name": "pl_bmasse_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_bmassprov",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "st_teff",
+      "datatype": "double",
+      "unit": "K"
+    },
+    {
+      "column_name": "st_tefferr1",
+      "datatype": "double",
+      "unit": "K"
+    },
+    {
+      "column_name": "st_tefferr2",
+      "datatype": "double",
+      "unit": "K"
+    },
+    {
+      "column_name": "st_tefflim",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "st_teff_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "st_teffstr",
+      "datatype": "char",
+      "unit": "K"
+    },
+    {
+      "column_name": "st_met",
+      "datatype": "double",
+      "unit": "dex"
+    },
+    {
+      "column_name": "st_meterr1",
+      "datatype": "double",
+      "unit": "dex"
+    },
+    {
+      "column_name": "st_meterr2",
+      "datatype": "double",
+      "unit": "dex"
+    },
+    {
+      "column_name": "st_metlim",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "st_metstr",
+      "datatype": "char",
+      "unit": "dex"
+    },
+    {
+      "column_name": "st_met_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "st_radv",
+      "datatype": "double",
+      "unit": "km/s"
+    },
+    {
+      "column_name": "st_radverr1",
+      "datatype": "double",
+      "unit": "km/s"
+    },
+    {
+      "column_name": "st_radverr2",
+      "datatype": "double",
+      "unit": "km/s"
+    },
+    {
+      "column_name": "st_radvlim",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "st_radvstr",
+      "datatype": "char",
+      "unit": "km/s"
+    },
+    {
+      "column_name": "st_radv_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "st_vsin",
+      "datatype": "double",
+      "unit": "km/s"
+    },
+    {
+      "column_name": "st_vsinerr1",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "st_vsinerr2",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "st_vsinlim",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "st_vsinstr",
+      "datatype": "char",
+      "unit": "km/s"
+    },
+    {
+      "column_name": "st_vsin_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "st_lum",
+      "datatype": "double",
+      "unit": "log(Solar)"
+    },
+    {
+      "column_name": "st_lumerr1",
+      "datatype": "double",
+      "unit": "log(Solar)"
+    },
+    {
+      "column_name": "st_lumerr2",
+      "datatype": "double",
+      "unit": "log(Solar)"
+    },
+    {
+      "column_name": "st_lumlim",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "st_lumstr",
+      "datatype": "char",
+      "unit": "log(Solar)"
+    },
+    {
+      "column_name": "st_lum_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "st_logg",
+      "datatype": "double",
+      "unit": "log10(cm/s**2)"
+    },
+    {
+      "column_name": "st_loggerr1",
+      "datatype": "double",
+      "unit": "log10(cm/s**2)"
+    },
+    {
+      "column_name": "st_loggerr2",
+      "datatype": "double",
+      "unit": "log10(cm/s**2)"
+    },
+    {
+      "column_name": "st_logglim",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "st_loggstr",
+      "datatype": "char",
+      "unit": "log10(cm/s**2)"
+    },
+    {
+      "column_name": "st_logg_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "st_age",
+      "datatype": "double",
+      "unit": "Gyr"
+    },
+    {
+      "column_name": "st_ageerr1",
+      "datatype": "double",
+      "unit": "Gyr"
+    },
+    {
+      "column_name": "st_ageerr2",
+      "datatype": "double",
+      "unit": "Gyr"
+    },
+    {
+      "column_name": "st_agelim",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "st_agestr",
+      "datatype": "char",
+      "unit": "Gyr"
+    },
+    {
+      "column_name": "st_age_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "st_mass",
+      "datatype": "double",
+      "unit": "Solar mass"
+    },
+    {
+      "column_name": "st_masserr1",
+      "datatype": "double",
+      "unit": "Solar mass"
+    },
+    {
+      "column_name": "st_masserr2",
+      "datatype": "double",
+      "unit": "Solar mass"
+    },
+    {
+      "column_name": "st_masslim",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "st_mass_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "st_massstr",
+      "datatype": "char",
+      "unit": "Solar mass"
+    },
+    {
+      "column_name": "st_dens",
+      "datatype": "double",
+      "unit": "g/cm**3"
+    },
+    {
+      "column_name": "st_denserr1",
+      "datatype": "double",
+      "unit": "g/cm**3"
+    },
+    {
+      "column_name": "st_denserr2",
+      "datatype": "double",
+      "unit": "g/cm**3"
+    },
+    {
+      "column_name": "st_denslim",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "st_densstr",
+      "datatype": "char",
+      "unit": "g/cm**3"
+    },
+    {
+      "column_name": "st_dens_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "st_rad",
+      "datatype": "double",
+      "unit": "Solar Radius"
+    },
+    {
+      "column_name": "st_raderr1",
+      "datatype": "double",
+      "unit": "Solar Radius"
+    },
+    {
+      "column_name": "st_raderr2",
+      "datatype": "double",
+      "unit": "Solar Radius"
+    },
+    {
+      "column_name": "st_radlim",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "st_radstr",
+      "datatype": "char",
+      "unit": "Solar Radius"
+    },
+    {
+      "column_name": "st_rad_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "ttv_flag",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "ptv_flag",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "tran_flag",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "rv_flag",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "ast_flag",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "obm_flag",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "micro_flag",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "etv_flag",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "ima_flag",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pul_flag",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_snum",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_pnum",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_mnum",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "st_nphot",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "sy_icmag_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "dkin_flag",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_nobs_jwst_tran",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_nobs_jwst_e",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_nobs_jwst_di",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_nobs_jwst_pc",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_tsm",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_tsmerr1",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_tsmerr2",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_tsm_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_tsm_solnid",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_tsmstr",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_tsmlim",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_esm",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_esmerr1",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_esmerr2",
+      "datatype": "double",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_esm_reflink",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_esm_solnid",
+      "datatype": "char",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_esmstr",
+      "datatype": "int",
+      "unit": ""
+    },
+    {
+      "column_name": "pl_esmlim",
+      "datatype": "int",
+      "unit": ""
+    }
+  ],
+  "query": "SELECT pl_name,hostname,discoverymethod,disc_year,pl_bmassprov,sy_pnum,sy_snum,cb_flag,pl_controv_flag,ra,dec,pl_rade,pl_radeerr1,pl_radeerr2,pl_radelim,pl_rade_reflink,pl_bmasse,pl_bmasseerr1,pl_bmasseerr2,pl_bmasselim,pl_bmasse_reflink,pl_orbper,pl_orbpererr1,pl_orbpererr2,pl_orbperlim,pl_orbper_reflink,pl_orbsmax,pl_orbsmaxerr1,pl_orbsmaxerr2,pl_orbsmaxlim,pl_orbsmax_reflink,pl_orbeccen,pl_orbeccenerr1,pl_orbeccenerr2,pl_orbeccenlim,pl_orbeccen_reflink,pl_eqt,pl_eqterr1,pl_eqterr2,pl_eqtlim,pl_eqt_reflink,sy_dist,sy_disterr1,sy_disterr2,sy_dist_reflink,st_teff,st_tefferr1,st_tefferr2,st_tefflim,st_teff_reflink,st_rad,st_raderr1,st_raderr2,st_radlim,st_rad_reflink,st_mass,st_masserr1,st_masserr2,st_masslim,st_mass_reflink FROM pscomppars ORDER BY pl_name",
+  "count_before": 6451,
+  "source_row_count": 6451,
+  "count_after": 6451,
+  "full_sha256": "0906dbff788cc79721fed84cbd5e19f91715f6ec07023eb05c03e43e11bdee5b",
+  "fields": [
+    {
+      "name": "pl_name",
+      "unit": null,
+      "available": true
+    },
+    {
+      "name": "hostname",
+      "unit": null,
+      "available": true
+    },
+    {
+      "name": "discoverymethod",
+      "unit": null,
+      "available": true
+    },
+    {
+      "name": "disc_year",
+      "unit": null,
+      "available": true
+    },
+    {
+      "name": "pl_bmassprov",
+      "unit": null,
+      "available": true
+    },
+    {
+      "name": "sy_pnum",
+      "unit": null,
+      "available": true
+    },
+    {
+      "name": "sy_snum",
+      "unit": null,
+      "available": true
+    },
+    {
+      "name": "cb_flag",
+      "unit": null,
+      "available": true
+    },
+    {
+      "name": "pl_controv_flag",
+      "unit": null,
+      "available": true
+    },
+    {
+      "name": "ra",
+      "unit": "deg",
+      "available": true
+    },
+    {
+      "name": "dec",
+      "unit": "deg",
+      "available": true
+    },
+    {
+      "name": "pl_rade",
+      "unit": "Earth Radius",
+      "available": true
+    },
+    {
+      "name": "pl_radeerr1",
+      "unit": "Earth Radius",
+      "available": true
+    },
+    {
+      "name": "pl_radeerr2",
+      "unit": "Earth Radius",
+      "available": true
+    },
+    {
+      "name": "pl_radelim",
+      "unit": null,
+      "available": true
+    },
+    {
+      "name": "pl_rade_reflink",
+      "unit": null,
+      "available": true
+    },
+    {
+      "name": "pl_bmasse",
+      "unit": "Earth Mass",
+      "available": true
+    },
+    {
+      "name": "pl_bmasseerr1",
+      "unit": null,
+      "available": true
+    },
+    {
+      "name": "pl_bmasseerr2",
+      "unit": null,
+      "available": true
+    },
+    {
+      "name": "pl_bmasselim",
+      "unit": null,
+      "available": true
+    },
+    {
+      "name": "pl_bmasse_reflink",
+      "unit": null,
+      "available": true
+    },
+    {
+      "name": "pl_orbper",
+      "unit": "days",
+      "available": true
+    },
+    {
+      "name": "pl_orbpererr1",
+      "unit": "days",
+      "available": true
+    },
+    {
+      "name": "pl_orbpererr2",
+      "unit": "days",
+      "available": true
+    },
+    {
+      "name": "pl_orbperlim",
+      "unit": null,
+      "available": true
+    },
+    {
+      "name": "pl_orbper_reflink",
+      "unit": null,
+      "available": true
+    },
+    {
+      "name": "pl_orbsmax",
+      "unit": null,
+      "available": true
+    },
+    {
+      "name": "pl_orbsmaxerr1",
+      "unit": "au",
+      "available": true
+    },
+    {
+      "name": "pl_orbsmaxerr2",
+      "unit": "au",
+      "available": true
+    },
+    {
+      "name": "pl_orbsmaxlim",
+      "unit": null,
+      "available": true
+    },
+    {
+      "name": "pl_orbsmax_reflink",
+      "unit": null,
+      "available": true
+    },
+    {
+      "name": "pl_orbeccen",
+      "unit": null,
+      "available": true
+    },
+    {
+      "name": "pl_orbeccenerr1",
+      "unit": null,
+      "available": true
+    },
+    {
+      "name": "pl_orbeccenerr2",
+      "unit": null,
+      "available": true
+    },
+    {
+      "name": "pl_orbeccenlim",
+      "unit": null,
+      "available": true
+    },
+    {
+      "name": "pl_orbeccen_reflink",
+      "unit": null,
+      "available": true
+    },
+    {
+      "name": "pl_eqt",
+      "unit": "K",
+      "available": true
+    },
+    {
+      "name": "pl_eqterr1",
+      "unit": "K",
+      "available": true
+    },
+    {
+      "name": "pl_eqterr2",
+      "unit": "K",
+      "available": true
+    },
+    {
+      "name": "pl_eqtlim",
+      "unit": null,
+      "available": true
+    },
+    {
+      "name": "pl_eqt_reflink",
+      "unit": null,
+      "available": true
+    },
+    {
+      "name": "sy_dist",
+      "unit": "pc",
+      "available": true
+    },
+    {
+      "name": "sy_disterr1",
+      "unit": null,
+      "available": true
+    },
+    {
+      "name": "sy_disterr2",
+      "unit": null,
+      "available": true
+    },
+    {
+      "name": "sy_distlim",
+      "unit": null,
+      "available": false
+    },
+    {
+      "name": "sy_dist_reflink",
+      "unit": null,
+      "available": true
+    },
+    {
+      "name": "st_teff",
+      "unit": "K",
+      "available": true
+    },
+    {
+      "name": "st_tefferr1",
+      "unit": "K",
+      "available": true
+    },
+    {
+      "name": "st_tefferr2",
+      "unit": "K",
+      "available": true
+    },
+    {
+      "name": "st_tefflim",
+      "unit": null,
+      "available": true
+    },
+    {
+      "name": "st_teff_reflink",
+      "unit": null,
+      "available": true
+    },
+    {
+      "name": "st_rad",
+      "unit": "Solar Radius",
+      "available": true
+    },
+    {
+      "name": "st_raderr1",
+      "unit": "Solar Radius",
+      "available": true
+    },
+    {
+      "name": "st_raderr2",
+      "unit": "Solar Radius",
+      "available": true
+    },
+    {
+      "name": "st_radlim",
+      "unit": null,
+      "available": true
+    },
+    {
+      "name": "st_rad_reflink",
+      "unit": null,
+      "available": true
+    },
+    {
+      "name": "st_mass",
+      "unit": "Solar mass",
+      "available": true
+    },
+    {
+      "name": "st_masserr1",
+      "unit": "Solar mass",
+      "available": true
+    },
+    {
+      "name": "st_masserr2",
+      "unit": "Solar mass",
+      "available": true
+    },
+    {
+      "name": "st_masslim",
+      "unit": null,
+      "available": true
+    },
+    {
+      "name": "st_mass_reflink",
+      "unit": null,
+      "available": true
+    }
+  ]
+}

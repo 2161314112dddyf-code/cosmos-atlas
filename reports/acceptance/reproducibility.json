@@ -1,0 +1,120 @@
+{
+  "started_at": "2026-10-26T08:45:55.645786+00:00",
+  "reference_release": "r-75ed3c9c51d84cde",
+  "state": "passed",
+  "phases": [
+    {
+      "stage": "transform",
+      "elapsed_seconds": 318.86,
+      "peak_process_tree_rss_bytes": 8484470784
+    },
+    {
+      "stage": "aggregate",
+      "elapsed_seconds": 54.37,
+      "peak_process_tree_rss_bytes": 4602089472
+    },
+    {
+      "stage": "validate",
+      "elapsed_seconds": 2.65,
+      "peak_process_tree_rss_bytes": 169082880
+    }
+  ],
+  "memory_scope": "Peak sum of process-tree RSS sampled every 250 ms from launch; shared pages may be double-counted",
+  "checks": [
+    {
+      "artifact": "galaxies/ra_sector=0",
+      "different_rows": 0
+    },
+    {
+      "artifact": "galaxies/ra_sector=1",
+      "different_rows": 0
+    },
+    {
+      "artifact": "galaxies/ra_sector=10",
+      "different_rows": 0
+    },
+    {
+      "artifact": "galaxies/ra_sector=11",
+      "different_rows": 0
+    },
+    {
+      "artifact": "galaxies/ra_sector=2",
+      "different_rows": 0
+    },
+    {
+      "artifact": "galaxies/ra_sector=3",
+      "different_rows": 0
+    },
+    {
+      "artifact": "galaxies/ra_sector=4",
+      "different_rows": 0
+    },
+    {
+      "artifact": "galaxies/ra_sector=5",
+      "different_rows": 0
+    },
+    {
+      "artifact": "galaxies/ra_sector=6",
+      "different_rows": 0
+    },
+    {
+      "artifact": "galaxies/ra_sector=7",
+      "different_rows": 0
+    },
+    {
+      "artifact": "galaxies/ra_sector=8",
+      "different_rows": 0
+    },
+    {
+      "artifact": "galaxies/ra_sector=9",
+      "different_rows": 0
+    },
+    {
+      "artifact": "planets",
+      "different_rows": 0
+    },
+    {
+      "artifact": "gold/sky_L0",
+      "different_rows": 0
+    },
+    {
+      "artifact": "gold/sky_L1",
+      "different_rows": 0
+    },
+    {
+      "artifact": "gold/sky_L2",
+      "different_rows": 0
+    },
+    {
+      "artifact": "gold/discoveries",
+      "different_rows": 0
+    },
+    {
+      "artifact": "gold/systems",
+      "different_rows": 0
+    },
+    {
+      "artifact": "gold/distance_mpc_summary",
+      "different_rows": 0
+    },
+    {
+      "artifact": "gold/distance_mpc_histogram",
+      "different_rows": 0
+    },
+    {
+      "artifact": "gold/redshift_summary",
+      "different_rows": 0
+    },
+    {
+      "artifact": "gold/redshift_histogram",
+      "different_rows": 0
+    },
+    {
+      "artifact": "gold/mass_sfr_summary",
+      "different_rows": 0
+    }
+  ],
+  "candidate_release": "r-707de8ab9d9743dd",
+  "finished_at": "2026-10-26T08:52:50.195101+00:00",
+  "published_release_unchanged": true
+}

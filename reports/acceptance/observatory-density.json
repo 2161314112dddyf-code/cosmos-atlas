@@ -1,0 +1,62 @@
+{
+  "state": "passed",
+  "verified_at": "2026-12-04T07:23:24.640705+00:00",
+  "release_id": "r-75ed3c9c51d84cde",
+  "snapshot_id": "4ff1f4ad32c346c5d625",
+  "comparison": "Independent DuckDB GROUP BY against all Silver rows vs API bins (row-major, normalized RA/360 before binning).",
+  "cold_request_ms": 1362.0,
+  "decoded_summary_bytes": 135568,
+  "layers": {
+    "all": {
+      "objects": 2009282,
+      "maximum": 8662,
+      "gzip_bytes": 115173,
+      "fine_cells_verified": 131072,
+      "coarse_cells_verified": 5000
+    },
+    "d0": {
+      "objects": 2028,
+      "maximum": 18,
+      "gzip_bytes": 3239,
+      "fine_cells_verified": 131072,
+      "coarse_cells_verified": 5000
+    },
+    "d1": {
+      "objects": 69920,
+      "maximum": 219,
+      "gzip_bytes": 36306,
+      "fine_cells_verified": 131072,
+      "coarse_cells_verified": 5000
+    },
+    "d2": {
+      "objects": 475288,
+      "maximum": 2150,
+      "gzip_bytes": 80705,
+      "fine_cells_verified": 131072,
+      "coarse_cells_verified": 5000
+    },
+    "d3": {
+      "objects": 1443579,
+      "maximum": 6236,
+      "gzip_bytes": 104318,
+      "fine_cells_verified": 131072,
+      "coarse_cells_verified": 5000
+    },
+    "d4": {
+      "objects": 0,
+      "maximum": 0,
+      "gzip_bytes": 543,
+      "fine_cells_verified": 131072,
+      "coarse_cells_verified": 5000
+    },
+    "unqualified": {
+      "objects": 18467,
+      "maximum": 170,
+      "gzip_bytes": 8154,
+      "fine_cells_verified": 131072,
+      "coarse_cells_verified": 5000
+    }
+  },
+  "wedge_cells_verified": 10000,
+  "wedge_total": 1990815
+}

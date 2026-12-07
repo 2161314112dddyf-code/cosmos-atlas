@@ -1,0 +1,124 @@
+{
+  "survey": "SINGS",
+  "credit": "NASA/JPL-Caltech · SINGS Team · NASA/IPAC Infrared Science Archive",
+  "overview": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/overview.html",
+  "doi": "10.26131/IRSA424",
+  "width": 1040,
+  "height": 840,
+  "processing_reference": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/doc/sings_third_delivery_v2.pdf",
+  "method": "TAN WCS, north up, east left, bilinear interpolation. For distortion-corrected SINGS IRAC mosaics, use the published mosaic TAN projection and omit inherited detector SIP coefficients. Each single band uses its own 12–99.86 percentile asinh(16x) display stretch and an assigned color. Invalid pixels are transparent. Native PSFs retained; images are for morphological comparison only.",
+  "targets": {
+    "M51": {
+      "catalog": "NGC5194",
+      "source_page": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc5194.html",
+      "page_sha256": "3d612a475d71f3554873dafa523afcd846394c92c3d6ee613ed0e2b8ebf7219e",
+      "center_deg": [
+        202.474,
+        47.207
+      ],
+      "pixel_arcsec": 1.0,
+      "bands": {
+        "optical": {
+          "source": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc5194/Ancillary/ngc5194_R_dr4.fits",
+          "bytes": 22734720,
+          "sha256": "f6facddbaf9384ddf0cfcec9b56f15c37ab8c520c491db2567bfe986fb20145e",
+          "native_unit": "DN/PIXEL/SEC",
+          "asset": "m51-optical.png",
+          "asset_sha256": "7cb0f32d4ae900b0b79feb517be1f8ba0c3f4380d1b4e4ef89ad952369bbe9b8",
+          "low": -0.015985900592190353,
+          "high": 19.44521062386618,
+          "coverage": 0.5903846153846154
+        },
+        "irac1": {
+          "source": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc5194/IRAC/ngc5194_v7.phot.1.fits",
+          "bytes": 21902400,
+          "sha256": "b6364775a952c2f847e4bc193327d94f731ca7bfc68747d84bfbac05fd1c0e41",
+          "native_unit": "MJy/sr",
+          "asset": "m51-irac1.png",
+          "asset_sha256": "2f26399506548e092af1600148a9c724c489eb220dcf579a1925d8a462cea509",
+          "low": -0.0006381149828221061,
+          "high": 9.007103807035152,
+          "coverage": 0.9744333791208791
+        },
+        "irac4": {
+          "source": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc5194/IRAC/ngc5194_v7.phot.4.fits",
+          "bytes": 21864960,
+          "sha256": "ee5df8c19ce925083c576cf79c7291222d29a924eb51a7b98f22823da1db5f7b",
+          "native_unit": "MJy/sr",
+          "asset": "m51-irac4.png",
+          "asset_sha256": "f683042323430e0dfb384daca43e216bff7575c5eed2b3269da33001e5927f34",
+          "low": -0.038035893510997364,
+          "high": 34.65773314804667,
+          "coverage": 0.9423145604395604
+        },
+        "mips24": {
+          "source": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc5194/MIPS/ngc5194_mips24_crop_v5-0.fits",
+          "bytes": 1437120,
+          "sha256": "5590f19a5b97a84015efc7617b5672eb6b9501c5e734d819e2ba0144af0cfb02",
+          "native_unit": null,
+          "asset": "m51-mips24.png",
+          "asset_sha256": "0c63902a1ce8b87a3f59bf50c0d4dd9a82c4b7ef162e49e7571ece2756f84f89",
+          "low": -0.011513094259325538,
+          "high": 45.503327288040154,
+          "coverage": 0.6923076923076923
+        }
+      }
+    },
+    "M81": {
+      "catalog": "NGC3031",
+      "source_page": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc3031.html",
+      "page_sha256": "6670fbf48fece348051051066796400dffa3634db85afc9ea176bb516a9b1a71",
+      "center_deg": [
+        148.8882,
+        69.0653
+      ],
+      "pixel_arcsec": 1.72,
+      "bands": {
+        "optical": {
+          "source": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc3031/Ancillary/ngc3031_R_dr4.fits",
+          "bytes": 88441920,
+          "sha256": "f6981878c5a86502ff096822cd894f269e8978f9fcc0f6fca57f2e3fd8fc9545",
+          "native_unit": "DN/PIXEL/SEC",
+          "asset": "m81-optical.png",
+          "asset_sha256": "eba410b5891522c4c4cfb2148a28e19e9a230c34fd59426341161c8d1fe6de8e",
+          "low": -0.17570794069462886,
+          "high": 35.04636931410164,
+          "coverage": 0.794029304029304
+        },
+        "irac1": {
+          "source": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc3031/IRAC/ngc3031_v7.phot.1.fits",
+          "bytes": 42042240,
+          "sha256": "9b74e6c6df20f4083c5374120487c5385cd8e1529a4d2fdb2df53f32b7d65991",
+          "native_unit": "MJy/sr",
+          "asset": "m81-irac1.png",
+          "asset_sha256": "45e7e537101715b2783a8bcc70f919607a375e4bae89211cb5fee4858e20d6ed",
+          "low": -0.003807040902565626,
+          "high": 12.236597719164077,
+          "coverage": 0.8734031593406594
+        },
+        "irac4": {
+          "source": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc3031/IRAC/ngc3031_v7.phot.4.fits",
+          "bytes": 41964480,
+          "sha256": "fbd65d4eb48880c06ec99ea068c9b18dfede22fa39dd5fc6bf62efac66dba85d",
+          "native_unit": "MJy/sr",
+          "asset": "m81-irac4.png",
+          "asset_sha256": "dc5aae5e547d85c7bfe4fd206309792c2357319297c215a6a14574d5c93648e7",
+          "low": -0.04683397667743222,
+          "high": 5.823224879819332,
+          "coverage": 0.8729304029304029
+        },
+        "mips24": {
+          "source": "https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/galaxies/ngc3031/MIPS/ngc3031_mips24_crop_v5-0.fits",
+          "bytes": 5304960,
+          "sha256": "6134452d7b33b00e8b0051f504e332c458e8bbc392f4b02c4e074c5223756457",
+          "native_unit": null,
+          "asset": "m81-mips24.png",
+          "asset_sha256": "fb466e19c04e1d3bd3be57421a355e0314bc9ee3b3489515f90f1100ecd4d395",
+          "low": -0.04208731233408638,
+          "high": 4.063239302530768,
+          "coverage": 0.7048076923076924
+        }
+      }
+    }
+  }
+}

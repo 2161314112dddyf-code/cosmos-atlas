@@ -1,0 +1,119 @@
+{
+  "generated_at": "2026-10-26T09:12:52.492434+00:00",
+  "release_id": "r-75ed3c9c51d84cde",
+  "overview": {
+    "ned_source_record_count": 2103732,
+    "default_galaxy_count": 2009282,
+    "planet_count": 6451,
+    "nonempty_host_count": 4847,
+    "missing_host_count": 0,
+    "galaxy_snapshot_id": "4ff1f4ad32c346c5d625",
+    "planet_snapshot_id": "0906dbff788cc79721fe",
+    "default_galaxy_filter": "object_type=G",
+    "last_successful_job_id": "f163183d37264f81a3b9bda29781a7a3"
+  },
+  "validation_checks": [
+    {
+      "dataset": "galaxies",
+      "rows": 2103732,
+      "unique_keys": 2103732
+    },
+    {
+      "dataset": "planets",
+      "rows": 6451,
+      "unique_keys": 6451
+    }
+  ],
+  "artifact_hash_count": 59,
+  "raw_sha256": "4ff1f4ad32c346c5d625dfdfdb7920aa99f876ca95ce60dff0b09a80fd4327ad",
+  "tests": {
+    "core_and_extensions_passed": 14,
+    "spark_semantics_passed": 3,
+    "browser_passed": 7
+  },
+  "benchmark_run_id": "0cdf3452323d49a1a09c061466a7d64a",
+  "http_performance": [
+    {
+      "route": "overview",
+      "parameters": {},
+      "repetitions": 30,
+      "median_ms": 3.4,
+      "p95_ms": 3.97,
+      "target_p95_ms": 1500,
+      "maximum_decoded_response_bytes": 688,
+      "target_passed": true
+    },
+    {
+      "route": "galaxies/sky",
+      "parameters": {
+        "view": "cells",
+        "level": "L0"
+      },
+      "repetitions": 30,
+      "median_ms": 243.34,
+      "p95_ms": 288.69,
+      "target_p95_ms": 2000,
+      "maximum_decoded_response_bytes": 599992,
+      "target_passed": true
+    },
+    {
+      "route": "galaxies",
+      "parameters": {
+        "page_size": 20
+      },
+      "repetitions": 30,
+      "median_ms": 516.39,
+      "p95_ms": 639.83,
+      "target_p95_ms": 1000,
+      "maximum_decoded_response_bytes": 18198,
+      "target_passed": true
+    },
+    {
+      "route": "galaxies/000001eab7c121d0c415adf10fb6d9e0478878dad41875a750c4e523cc23e903",
+      "parameters": {},
+      "repetitions": 30,
+      "median_ms": 72.34,
+      "p95_ms": 78.14,
+      "target_p95_ms": 1000,
+      "maximum_decoded_response_bytes": 1307,
+      "target_passed": true
+    },
+    {
+      "route": "observatory",
+      "parameters": {},
+      "repetitions": 30,
+      "median_ms": 1420.48,
+      "p95_ms": 1482.59,
+      "target_p95_ms": null,
+      "maximum_decoded_response_bytes": 788551,
+      "target_passed": null
+    }
+  ],
+  "interactive_ms": [
+    1301,
+    1178,
+    1139
+  ],
+  "reproducibility": {
+    "candidate_release": "r-707de8ab9d9743dd",
+    "exact_comparisons": 23,
+    "published_release_unchanged": true,
+    "phases": [
+      {
+        "stage": "transform",
+        "elapsed_seconds": 318.86,
+        "peak_process_tree_rss_bytes": 8484470784
+      },
+      {
+        "stage": "aggregate",
+        "elapsed_seconds": 54.37,
+        "peak_process_tree_rss_bytes": 4602089472
+      },
+      {
+        "stage": "validate",
+        "elapsed_seconds": 2.65,
+        "peak_process_tree_rss_bytes": 169082880
+      }
+    ]
+  }
+}

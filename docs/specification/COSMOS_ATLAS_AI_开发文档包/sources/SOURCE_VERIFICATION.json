@@ -1,0 +1,822 @@
+{
+  "verified_at_utc": "2026-10-26T02:50:21.217598+00:00",
+  "topic": "NASA/IPAC NED Local Volume Sample galaxies",
+  "method": "Unauthenticated HTTPS GET with Range bytes=0-65535; read at most 65536 bytes; parse FITS header and five prefix rows. No full dataset download, no API key, no login, no data mutations.",
+  "requested_url": "https://ned.ipac.caltech.edu/NED::LVS/fits/Current/",
+  "final_url": "https://ned.ipac.caltech.edu/NED::LVS/fits/Current/",
+  "status": 206,
+  "response_headers": {
+    "date": "Mon, 26 Oct 2026 02:50:23 GMT",
+    "server": "envoy",
+    "last-modified": "Tue, 21 Apr 2026 18:00:32 GMT",
+    "accept-ranges": "bytes",
+    "content-length": "65536",
+    "cache-control": "max-age=259200",
+    "expires": "Thu, 29 Oct 2026 02:50:23 GMT",
+    "content-disposition": "attachment; filename=NEDLVS_20260424.fits",
+    "content-type": "image/fits",
+    "content-range": "bytes 0-65535/1194949440",
+    "x-envoy-upstream-service-time": "198",
+    "connection": "close"
+  },
+  "bytes_read": 65536,
+  "prefix_sha256_not_full_file_hash": "f31be7ece3de6194e38eb196d9adb06748433f673a8b587ad1c604a3230ecf45",
+  "primary_header": {
+    "SIMPLE": true,
+    "BITPIX": 8,
+    "NAXIS": 0,
+    "EXTEND": true,
+    "OBJECT": "NED-LVS",
+    "ORIGIN": "NED",
+    "EXTRACT": "2025-05-22",
+    "VERSION": "2026-04-24",
+    "DOI": "10.26132/NED8",
+    "REFERENC": "2023ApJS..268...14C",
+    "ARXIV": "arXiv:2306.06271",
+    "AUTHOR": "Cook, David O."
+  },
+  "table_header": {
+    "XTENSION": "BINTABLE",
+    "NAXIS1": 568,
+    "NAXIS2": 2103732,
+    "PCOUNT": 0,
+    "GCOUNT": 1,
+    "TFIELDS": 84
+  },
+  "table_data_offset_bytes": 28800,
+  "columns": [
+    {
+      "name": "objname",
+      "fits_format": "30A",
+      "unit": null,
+      "null_sentinel": null,
+      "offset": 0,
+      "width": 30
+    },
+    {
+      "name": "ra",
+      "fits_format": "D",
+      "unit": "deg",
+      "null_sentinel": null,
+      "offset": 30,
+      "width": 8
+    },
+    {
+      "name": "dec",
+      "fits_format": "D",
+      "unit": "deg",
+      "null_sentinel": null,
+      "offset": 38,
+      "width": 8
+    },
+    {
+      "name": "objtype",
+      "fits_format": "6A",
+      "unit": null,
+      "null_sentinel": null,
+      "offset": 46,
+      "width": 6
+    },
+    {
+      "name": "z",
+      "fits_format": "E",
+      "unit": null,
+      "null_sentinel": null,
+      "offset": 52,
+      "width": 4
+    },
+    {
+      "name": "z_unc",
+      "fits_format": "E",
+      "unit": null,
+      "null_sentinel": null,
+      "offset": 56,
+      "width": 4
+    },
+    {
+      "name": "z_tech",
+      "fits_format": "4A",
+      "unit": null,
+      "null_sentinel": null,
+      "offset": 60,
+      "width": 4
+    },
+    {
+      "name": "z_qual",
+      "fits_format": "L",
+      "unit": null,
+      "null_sentinel": null,
+      "offset": 64,
+      "width": 1
+    },
+    {
+      "name": "z_qual_flag",
+      "fits_format": "L",
+      "unit": null,
+      "null_sentinel": null,
+      "offset": 65,
+      "width": 1
+    },
+    {
+      "name": "z_refcode",
+      "fits_format": "19A",
+      "unit": null,
+      "null_sentinel": null,
+      "offset": 66,
+      "width": 19
+    },
+    {
+      "name": "ziDist",
+      "fits_format": "D",
+      "unit": "Mpc",
+      "null_sentinel": null,
+      "offset": 85,
+      "width": 8
+    },
+    {
+      "name": "ziDist_unc",
+      "fits_format": "D",
+      "unit": "Mpc",
+      "null_sentinel": null,
+      "offset": 93,
+      "width": 8
+    },
+    {
+      "name": "ziDist_method",
+      "fits_format": "30A",
+      "unit": null,
+      "null_sentinel": null,
+      "offset": 101,
+      "width": 30
+    },
+    {
+      "name": "ziDist_indicator",
+      "fits_format": "1A",
+      "unit": null,
+      "null_sentinel": null,
+      "offset": 131,
+      "width": 1
+    },
+    {
+      "name": "ziDist_refcode",
+      "fits_format": "19A",
+      "unit": null,
+      "null_sentinel": null,
+      "offset": 132,
+      "width": 19
+    },
+    {
+      "name": "DistMpc",
+      "fits_format": "E",
+      "unit": "Mpc",
+      "null_sentinel": null,
+      "offset": 151,
+      "width": 4
+    },
+    {
+      "name": "DistMpc_unc",
+      "fits_format": "E",
+      "unit": "Mpc",
+      "null_sentinel": null,
+      "offset": 155,
+      "width": 4
+    },
+    {
+      "name": "DistMpc_method",
+      "fits_format": "30A",
+      "unit": null,
+      "null_sentinel": null,
+      "offset": 159,
+      "width": 30
+    },
+    {
+      "name": "Diam",
+      "fits_format": "E",
+      "unit": "arcsec",
+      "null_sentinel": null,
+      "offset": 189,
+      "width": 4
+    },
+    {
+      "name": "Diam_ra",
+      "fits_format": "D",
+      "unit": "deg",
+      "null_sentinel": null,
+      "offset": 193,
+      "width": 8
+    },
+    {
+      "name": "Diam_dec",
+      "fits_format": "D",
+      "unit": "deg",
+      "null_sentinel": null,
+      "offset": 201,
+      "width": 8
+    },
+    {
+      "name": "Diam_ba",
+      "fits_format": "E",
+      "unit": null,
+      "null_sentinel": null,
+      "offset": 209,
+      "width": 4
+    },
+    {
+      "name": "Diam_pa",
+      "fits_format": "E",
+      "unit": "deg",
+      "null_sentinel": null,
+      "offset": 213,
+      "width": 4
+    },
+    {
+      "name": "Diam_survey",
+      "fits_format": "5A",
+      "unit": null,
+      "null_sentinel": null,
+      "offset": 217,
+      "width": 5
+    },
+    {
+      "name": "Diam_filt",
+      "fits_format": "2A",
+      "unit": null,
+      "null_sentinel": null,
+      "offset": 222,
+      "width": 2
+    },
+    {
+      "name": "Diam_refcode",
+      "fits_format": "19A",
+      "unit": null,
+      "null_sentinel": null,
+      "offset": 224,
+      "width": 19
+    },
+    {
+      "name": "Diam_qual",
+      "fits_format": "L",
+      "unit": null,
+      "null_sentinel": null,
+      "offset": 243,
+      "width": 1
+    },
+    {
+      "name": "ebv",
+      "fits_format": "E",
+      "unit": "mag",
+      "null_sentinel": null,
+      "offset": 244,
+      "width": 4
+    },
+    {
+      "name": "A_FUV_MWext",
+      "fits_format": "E",
+      "unit": "mag",
+      "null_sentinel": null,
+      "offset": 248,
+      "width": 4
+    },
+    {
+      "name": "A_NUV_MWext",
+      "fits_format": "E",
+      "unit": "mag",
+      "null_sentinel": null,
+      "offset": 252,
+      "width": 4
+    },
+    {
+      "name": "A_J_MWext",
+      "fits_format": "E",
+      "unit": "mag",
+      "null_sentinel": null,
+      "offset": 256,
+      "width": 4
+    },
+    {
+      "name": "A_H_MWext",
+      "fits_format": "E",
+      "unit": "mag",
+      "null_sentinel": null,
+      "offset": 260,
+      "width": 4
+    },
+    {
+      "name": "A_Ks_MWext",
+      "fits_format": "E",
+      "unit": "mag",
+      "null_sentinel": null,
+      "offset": 264,
+      "width": 4
+    },
+    {
+      "name": "A_W1_MWext",
+      "fits_format": "E",
+      "unit": "mag",
+      "null_sentinel": null,
+      "offset": 268,
+      "width": 4
+    },
+    {
+      "name": "A_W2_MWext",
+      "fits_format": "E",
+      "unit": "mag",
+      "null_sentinel": null,
+      "offset": 272,
+      "width": 4
+    },
+    {
+      "name": "A_W3_MWext",
+      "fits_format": "E",
+      "unit": "mag",
+      "null_sentinel": null,
+      "offset": 276,
+      "width": 4
+    },
+    {
+      "name": "A_W4_MWext",
+      "fits_format": "E",
+      "unit": "mag",
+      "null_sentinel": null,
+      "offset": 280,
+      "width": 4
+    },
+    {
+      "name": "m_FUV",
+      "fits_format": "E",
+      "unit": "mag",
+      "null_sentinel": null,
+      "offset": 284,
+      "width": 4
+    },
+    {
+      "name": "m_FUV_unc",
+      "fits_format": "E",
+      "unit": "mag",
+      "null_sentinel": null,
+      "offset": 288,
+      "width": 4
+    },
+    {
+      "name": "m_NUV",
+      "fits_format": "E",
+      "unit": "mag",
+      "null_sentinel": null,
+      "offset": 292,
+      "width": 4
+    },
+    {
+      "name": "m_NUV_unc",
+      "fits_format": "E",
+      "unit": "mag",
+      "null_sentinel": null,
+      "offset": 296,
+      "width": 4
+    },
+    {
+      "name": "Lum_FUV",
+      "fits_format": "D",
+      "unit": "erg s-1",
+      "null_sentinel": null,
+      "offset": 300,
+      "width": 8
+    },
+    {
+      "name": "Lum_FUV_unc",
+      "fits_format": "D",
+      "unit": "erg s-1",
+      "null_sentinel": null,
+      "offset": 308,
+      "width": 8
+    },
+    {
+      "name": "Lum_NUV",
+      "fits_format": "D",
+      "unit": "erg s-1",
+      "null_sentinel": null,
+      "offset": 316,
+      "width": 8
+    },
+    {
+      "name": "Lum_NUV_unc",
+      "fits_format": "D",
+      "unit": "erg s-1",
+      "null_sentinel": null,
+      "offset": 324,
+      "width": 8
+    },
+    {
+      "name": "GALEXphot",
+      "fits_format": "5A",
+      "unit": null,
+      "null_sentinel": null,
+      "offset": 332,
+      "width": 5
+    },
+    {
+      "name": "m_J",
+      "fits_format": "E",
+      "unit": "mag",
+      "null_sentinel": null,
+      "offset": 337,
+      "width": 4
+    },
+    {
+      "name": "m_J_unc",
+      "fits_format": "E",
+      "unit": "mag",
+      "null_sentinel": null,
+      "offset": 341,
+      "width": 4
+    },
+    {
+      "name": "m_H",
+      "fits_format": "E",
+      "unit": "mag",
+      "null_sentinel": null,
+      "offset": 345,
+      "width": 4
+    },
+    {
+      "name": "m_H_unc",
+      "fits_format": "E",
+      "unit": "mag",
+      "null_sentinel": null,
+      "offset": 349,
+      "width": 4
+    },
+    {
+      "name": "m_Ks",
+      "fits_format": "E",
+      "unit": "mag",
+      "null_sentinel": null,
+      "offset": 353,
+      "width": 4
+    },
+    {
+      "name": "m_Ks_unc",
+      "fits_format": "E",
+      "unit": "mag",
+      "null_sentinel": null,
+      "offset": 357,
+      "width": 4
+    },
+    {
+      "name": "Lum_J",
+      "fits_format": "D",
+      "unit": "erg s-1",
+      "null_sentinel": null,
+      "offset": 361,
+      "width": 8
+    },
+    {
+      "name": "Lum_J_unc",
+      "fits_format": "D",
+      "unit": "erg s-1",
+      "null_sentinel": null,
+      "offset": 369,
+      "width": 8
+    },
+    {
+      "name": "Lum_H",
+      "fits_format": "D",
+      "unit": "erg s-1",
+      "null_sentinel": null,
+      "offset": 377,
+      "width": 8
+    },
+    {
+      "name": "Lum_H_unc",
+      "fits_format": "D",
+      "unit": "erg s-1",
+      "null_sentinel": null,
+      "offset": 385,
+      "width": 8
+    },
+    {
+      "name": "Lum_Ks",
+      "fits_format": "D",
+      "unit": "erg s-1",
+      "null_sentinel": null,
+      "offset": 393,
+      "width": 8
+    },
+    {
+      "name": "Lum_Ks_unc",
+      "fits_format": "D",
+      "unit": "erg s-1",
+      "null_sentinel": null,
+      "offset": 401,
+      "width": 8
+    },
+    {
+      "name": "tMASSphot",
+      "fits_format": "5A",
+      "unit": null,
+      "null_sentinel": null,
+      "offset": 409,
+      "width": 5
+    },
+    {
+      "name": "m_W1",
+      "fits_format": "E",
+      "unit": "mag",
+      "null_sentinel": null,
+      "offset": 414,
+      "width": 4
+    },
+    {
+      "name": "m_W1_unc",
+      "fits_format": "E",
+      "unit": "mag",
+      "null_sentinel": null,
+      "offset": 418,
+      "width": 4
+    },
+    {
+      "name": "m_W2",
+      "fits_format": "E",
+      "unit": "mag",
+      "null_sentinel": null,
+      "offset": 422,
+      "width": 4
+    },
+    {
+      "name": "m_W2_unc",
+      "fits_format": "E",
+      "unit": "mag",
+      "null_sentinel": null,
+      "offset": 426,
+      "width": 4
+    },
+    {
+      "name": "m_W3",
+      "fits_format": "E",
+      "unit": "mag",
+      "null_sentinel": null,
+      "offset": 430,
+      "width": 4
+    },
+    {
+      "name": "m_W3_unc",
+      "fits_format": "E",
+      "unit": "mag",
+      "null_sentinel": null,
+      "offset": 434,
+      "width": 4
+    },
+    {
+      "name": "m_W4",
+      "fits_format": "E",
+      "unit": "mag",
+      "null_sentinel": null,
+      "offset": 438,
+      "width": 4
+    },
+    {
+      "name": "m_W4_unc",
+      "fits_format": "E",
+      "unit": "mag",
+      "null_sentinel": null,
+      "offset": 442,
+      "width": 4
+    },
+    {
+      "name": "Lum_W1",
+      "fits_format": "D",
+      "unit": "erg s-1",
+      "null_sentinel": null,
+      "offset": 446,
+      "width": 8
+    },
+    {
+      "name": "Lum_W1_unc",
+      "fits_format": "D",
+      "unit": "erg s-1",
+      "null_sentinel": null,
+      "offset": 454,
+      "width": 8
+    },
+    {
+      "name": "Lum_W2",
+      "fits_format": "D",
+      "unit": "erg s-1",
+      "null_sentinel": null,
+      "offset": 462,
+      "width": 8
+    },
+    {
+      "name": "Lum_W2_unc",
+      "fits_format": "D",
+      "unit": "erg s-1",
+      "null_sentinel": null,
+      "offset": 470,
+      "width": 8
+    },
+    {
+      "name": "Lum_W3",
+      "fits_format": "D",
+      "unit": "erg s-1",
+      "null_sentinel": null,
+      "offset": 478,
+      "width": 8
+    },
+    {
+      "name": "Lum_W3_unc",
+      "fits_format": "D",
+      "unit": "erg s-1",
+      "null_sentinel": null,
+      "offset": 486,
+      "width": 8
+    },
+    {
+      "name": "Lum_W4",
+      "fits_format": "D",
+      "unit": "erg s-1",
+      "null_sentinel": null,
+      "offset": 494,
+      "width": 8
+    },
+    {
+      "name": "Lum_W4_unc",
+      "fits_format": "D",
+      "unit": "erg s-1",
+      "null_sentinel": null,
+      "offset": 502,
+      "width": 8
+    },
+    {
+      "name": "WISEphot",
+      "fits_format": "5A",
+      "unit": null,
+      "null_sentinel": null,
+      "offset": 510,
+      "width": 5
+    },
+    {
+      "name": "SFR_W4",
+      "fits_format": "D",
+      "unit": "solMass yr-1",
+      "null_sentinel": null,
+      "offset": 515,
+      "width": 8
+    },
+    {
+      "name": "SFR_W4_unc",
+      "fits_format": "D",
+      "unit": "solMass yr-1",
+      "null_sentinel": null,
+      "offset": 523,
+      "width": 8
+    },
+    {
+      "name": "SFR_hybrid",
+      "fits_format": "D",
+      "unit": "solMass yr-1",
+      "null_sentinel": null,
+      "offset": 531,
+      "width": 8
+    },
+    {
+      "name": "SFR_hybrid_unc",
+      "fits_format": "D",
+      "unit": "solMass yr-1",
+      "null_sentinel": null,
+      "offset": 539,
+      "width": 8
+    },
+    {
+      "name": "ET_flag",
+      "fits_format": "L",
+      "unit": null,
+      "null_sentinel": null,
+      "offset": 547,
+      "width": 1
+    },
+    {
+      "name": "Mstar",
+      "fits_format": "D",
+      "unit": "solMass",
+      "null_sentinel": null,
+      "offset": 548,
+      "width": 8
+    },
+    {
+      "name": "Mstar_unc",
+      "fits_format": "D",
+      "unit": "solMass",
+      "null_sentinel": null,
+      "offset": 556,
+      "width": 8
+    },
+    {
+      "name": "MLratio",
+      "fits_format": "E",
+      "unit": "solMass erg-1 s-1",
+      "null_sentinel": null,
+      "offset": 564,
+      "width": 4
+    }
+  ],
+  "first_five_rows_selected_fields": [
+    {
+      "objname": "WISEA J120155.41+623831.1\u0000\u0000\u0000\u0000\u0000",
+      "ra": 180.4808965,
+      "dec": 62.6419969,
+      "objtype": "G\u0000\u0000\u0000\u0000\u0000",
+      "z": -0.0005089999758638442,
+      "z_tech": "SPEC",
+      "z_qual": false,
+      "DistMpc": 0.0,
+      "DistMpc_method": "Redshift\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+      "SFR_W4": null,
+      "SFR_hybrid": null,
+      "ET_flag": false,
+      "Mstar": null
+    },
+    {
+      "objname": "DESI J252.3925+33.8869\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+      "ra": 252.3925491,
+      "dec": 33.8869648,
+      "objtype": "G\u0000\u0000\u0000\u0000\u0000",
+      "z": -0.00040878201252780855,
+      "z_tech": "SPEC",
+      "z_qual": true,
+      "DistMpc": 0.0,
+      "DistMpc_method": "Redshift\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+      "SFR_W4": null,
+      "SFR_hybrid": null,
+      "ET_flag": false,
+      "Mstar": null
+    },
+    {
+      "objname": "WISEA J090812.84+514023.6\u0000\u0000\u0000\u0000\u0000",
+      "ra": 137.0535382,
+      "dec": 51.673233,
+      "objtype": "IrS\u0000\u0000\u0000",
+      "z": -0.00010189999738940969,
+      "z_tech": "SPEC",
+      "z_qual": false,
+      "DistMpc": 0.0,
+      "DistMpc_method": "Redshift\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+      "SFR_W4": null,
+      "SFR_hybrid": null,
+      "ET_flag": true,
+      "Mstar": null
+    },
+    {
+      "objname": "DESI J194.2665+32.1772\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+      "ra": 194.2665702,
+      "dec": 32.1772688,
+      "objtype": "G\u0000\u0000\u0000\u0000\u0000",
+      "z": -0.0009218549821525812,
+      "z_tech": "SPEC",
+      "z_qual": true,
+      "DistMpc": 0.0,
+      "DistMpc_method": "Redshift\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+      "SFR_W4": null,
+      "SFR_hybrid": null,
+      "ET_flag": false,
+      "Mstar": null
+    },
+    {
+      "objname": "SDSS J120327.61-015758.7\u0000\u0000\u0000\u0000\u0000\u0000",
+      "ra": 180.8650073,
+      "dec": -1.9663292,
+      "objtype": "G\u0000\u0000\u0000\u0000\u0000",
+      "z": -4.324609835748561e-05,
+      "z_tech": "SPEC",
+      "z_qual": true,
+      "DistMpc": 0.0,
+      "DistMpc_method": "Redshift\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+      "SFR_W4": null,
+      "SFR_hybrid": null,
+      "ET_flag": false,
+      "Mstar": null
+    }
+  ],
+  "verified_ui_status": {
+    "url": "https://ned.ipac.caltech.edu/NED::LVS/",
+    "result": "During direct verification the UI returned a 117-byte temporary unavailable page; the Current FITS download remained usable."
+  },
+  "ui_link_discovery_limit": "Official indexed/cached NED-LVS page advertises the 2026-04-24 download, but live HTML is in maintenance. The exact link could not be re-extracted from live HTML. Do not claim that HTML link discovery was successfully tested.",
+  "source_urls": [
+    "https://ned.ipac.caltech.edu/NED::LVS/",
+    "https://vo.ned.ipac.caltech.edu/NED::LVS/",
+    "https://ned.ipac.caltech.edu/NED::LVS/fits/Current/",
+    "https://www.ipac.caltech.edu/doi/10.26132/NED8",
+    "https://arxiv.org/pdf/2306.06271",
+    "https://ned.ipac.caltech.edu/help/guidelines_auto.html",
+    "https://ned.ipac.caltech.edu/Documents/Overview/Acknowledgments"
+  ],
+  "caveats": [
+    "Actual 20260424 FITS field is ET_flag; current website prose names SFR_flag. Preserve source name and map explicitly to a canonical early-type/SFR-reliability flag; fail on conflicting dual fields.",
+    "z_qual True means unreliable; z_qual_flag True means the flag was updated and is not a quality verdict.",
+    "DistMpc is selected luminosity distance per publication Table 7, not comoving Cartesian radial distance.",
+    "NAXIS2 is the published table row count, not a claim that all rows are clean, unique standalone galaxies.",
+    "Current is mutable. Record Content-Disposition version, Last-Modified, size, retrieved_at, local full-file SHA256 after eventual download.",
+    "No ETag was present in the tested response; resume logic must allow Last-Modified/If-Range and restart if the server returns 200 or identity changes.",
+    "NED automated-query guidance: no concurrent automated queries; at least one second after receiving a reply before the next request; no automated NED image retrieval.",
+    "General public access and requested citation are verified; no specific CC/MIT/CC0 dataset license is asserted."
+  ]
+}

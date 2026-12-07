@@ -1,0 +1,120 @@
+{
+  "datasets": [
+    {
+      "dataset": "galaxies",
+      "input_rows": 2103732,
+      "structural_rejected": 0,
+      "duplicates_removed": 0,
+      "key_conflicts_quarantined": 0,
+      "silver_rows": 2103732,
+      "row_conservation_passed": true,
+      "field_quality": [
+        {
+          "field": "ra_deg",
+          "missing_count": 0,
+          "invalid_count": 0,
+          "limit_count": 0,
+          "unknown_quality_count": 0
+        },
+        {
+          "field": "dec_deg",
+          "missing_count": 0,
+          "invalid_count": 0,
+          "limit_count": 0,
+          "unknown_quality_count": 0
+        },
+        {
+          "field": "redshift",
+          "missing_count": 407,
+          "invalid_count": 0,
+          "limit_count": 0,
+          "unknown_quality_count": 0
+        },
+        {
+          "field": "distance_mpc",
+          "missing_count": 0,
+          "invalid_count": 3569,
+          "limit_count": 0,
+          "unknown_quality_count": 0
+        },
+        {
+          "field": "stellar_mass_msun",
+          "missing_count": 332683,
+          "invalid_count": 0,
+          "limit_count": 0,
+          "unknown_quality_count": 0
+        },
+        {
+          "field": "sfr_hybrid_msun_per_yr",
+          "missing_count": 1377015,
+          "invalid_count": 0,
+          "limit_count": 0,
+          "unknown_quality_count": 0
+        }
+      ],
+      "eligibility_counts": {
+        "sky_eligible": 2103732,
+        "redshift_eligible": 2081861,
+        "distance_eligible": 2081326,
+        "mass_sfr_eligible": 467580
+      }
+    },
+    {
+      "dataset": "planets",
+      "input_rows": 6451,
+      "structural_rejected": 0,
+      "duplicates_removed": 0,
+      "key_conflicts_quarantined": 0,
+      "silver_rows": 6451,
+      "row_conservation_passed": true,
+      "field_quality": [
+        {
+          "field": "pl_rade",
+          "missing_count": 50,
+          "invalid_count": 0,
+          "limit_count": 5,
+          "unknown_quality_count": 50
+        },
+        {
+          "field": "pl_orbper",
+          "missing_count": 354,
+          "invalid_count": 0,
+          "limit_count": 6,
+          "unknown_quality_count": 354
+        },
+        {
+          "field": "pl_bmasse",
+          "missing_count": 30,
+          "invalid_count": 0,
+          "limit_count": 239,
+          "unknown_quality_count": 30
+        },
+        {
+          "field": "pl_orbsmax",
+          "missing_count": 495,
+          "invalid_count": 0,
+          "limit_count": 3,
+          "unknown_quality_count": 494
+        },
+        {
+          "field": "pl_orbeccen",
+          "missing_count": 1068,
+          "invalid_count": 0,
+          "limit_count": 299,
+          "unknown_quality_count": 1068
+        },
+        {
+          "field": "sy_dist",
+          "missing_count": 28,
+          "invalid_count": 0,
+          "limit_count": 0,
+          "unknown_quality_count": 6451
+        }
+      ],
+      "eligibility_counts": {
+        "planet_radius_period_eligible": 4820,
+        "planet_mass_radius_eligible": 1585
+      }
+    }
+  ]
+}

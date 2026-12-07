@@ -1,0 +1,2063 @@
+openapi: 3.1.0
+info:
+  title: COSMOS ATLAS API 开发契约
+  version: 1.0.0
+  description: 待实现的课程项目接口设计，不表示服务已部署。科学口径与默认资格见COSMOS_ATLAS_AI_SPEC.md。所有分析接口固定release_id；核心数据只读；不接受任意SQL或外部URL。静态路径必须在/{id}路由之前注册。
+servers:
+- url: http://127.0.0.1:8000
+  description: 拟定的本地开发地址
+paths:
+  /api/v1/health:
+    get:
+      operationId: getHealth
+      summary: 只读健康与数据就绪状态
+      parameters: []
+      responses:
+        '200':
+          description: 查询成功，空结果仍为200
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+        '404': &id001
+          description: 对象不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409': &id002
+          description: 请求版本不可用
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422': &id003
+          description: 非法筛选、字段或超出查询预算
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503': &id004
+          description: 数据尚未就绪
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500': &id005
+          description: 服务失败，返回request_id
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/catalogs:
+    get:
+      operationId: getCatalogs
+      summary: 当前发布版本、源快照与字段能力；未就绪时data_ready=false
+      parameters: []
+      responses:
+        '200':
+          description: 查询成功，空结果仍为200
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CatalogsResponse'
+        '404': *id001
+        '409': *id002
+        '422': *id003
+        '503': *id004
+        '500': *id005
+  /api/v1/overview:
+    get:
+      operationId: getOverview
+      summary: 分开统计星系源记录、默认G子集、行星与宿主，不合成总体天体数
+      parameters:
+      - &id006
+        name: release_id
+        in: query
+        required: true
+        schema:
+          type: string
+        description: 从catalogs取得并在整页查询中固定，禁止混用快照
+      responses:
+        '200':
+          description: 查询成功，空结果仍为200
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OverviewResponse'
+        '404': *id001
+        '409': *id002
+        '422': *id003
+        '503': *id004
+        '500': *id005
+  /api/v1/galaxies/sky:
+    get:
+      operationId: getGalaxySky
+      summary: 等立体角天球网格或受预算限制的真实点
+      parameters:
+      - *id006
+      - &id007
+        name: object_type
+        in: query
+        required: false
+        schema:
+          type: string
+          default: G
+        description: 默认G；显式all表示不限制对象类型
+      - &id008
+        name: ra_min
+        in: query
+        required: false
+        schema:
+          type: number
+          minimum: 0
+          maximum: 360
+          default: 0
+      - &id009
+        name: ra_max
+        in: query
+        required: false
+        schema:
+          type: number
+          minimum: 0
+          maximum: 360
+          default: 360
+        description: 起点大于终点表示跨0度；0到360为全天；其他等值起止拒绝
+      - &id010
+        name: dec_min
+        in: query
+        required: false
+        schema:
+          type: number
+          minimum: -90
+          maximum: 90
+          default: -90
+      - &id011
+        name: dec_max
+        in: query
+        required: false
+        schema:
+          type: number
+          minimum: -90
+          maximum: 90
+          default: 90
+      - &id012
+        name: distance_min_mpc
+        in: query
+        required: false
+        schema:
+          type: number
+          minimum: 0
+      - &id013
+        name: distance_max_mpc
+        in: query
+        required: false
+        schema:
+          type: number
+          minimum: 0
+      - &id014
+        name: distance_method
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - all
+          - Redshift
+          - zIndependent
+          default: all
+      - &id015
+        name: quality_mode
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - reliable
+          - include_caution
+          default: reliable
+        description: 决定当前分析所需的资格规则；sky仍可显示坐标有效但其他参数缺失的对象。距离筛选作用时采用距离资格。
+      - &id016
+        name: redshift_min
+        in: query
+        required: false
+        schema:
+          type: number
+      - &id017
+        name: redshift_max
+        in: query
+        required: false
+        schema:
+          type: number
+      - &id018
+        name: stellar_mass_min_msun
+        in: query
+        required: false
+        schema:
+          type: number
+          minimum: 0
+      - &id019
+        name: stellar_mass_max_msun
+        in: query
+        required: false
+        schema:
+          type: number
+          minimum: 0
+      - name: view
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - auto
+          - cells
+          - points
+          default: auto
+      - name: level
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - auto
+          - L0
+          - L1
+          - L2
+          default: auto
+      responses:
+        '200':
+          description: 查询成功，空结果仍为200
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SkyResponse'
+        '404': *id001
+        '409': *id002
+        '422': *id003
+        '503': *id004
+        '500': *id005
+  /api/v1/galaxies:
+    get:
+      operationId: listGalaxies
+      summary: 按object_id稳定排序的星系目录列表
+      parameters:
+      - *id006
+      - *id007
+      - *id008
+      - *id009
+      - *id010
+      - *id011
+      - *id012
+      - *id013
+      - *id014
+      - *id015
+      - *id016
+      - *id017
+      - *id018
+      - *id019
+      - &id020
+        name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 500
+          default: 1
+      - &id021
+        name: page_size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+          default: 50
+      - name: q
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 100
+      responses:
+        '200':
+          description: 查询成功，空结果仍为200
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GalaxyListResponse'
+        '404': *id001
+        '409': *id002
+        '422': *id003
+        '503': *id004
+        '500': *id005
+  /api/v1/galaxies/distributions:
+    get:
+      operationId: getGalaxyDistribution
+      summary: 符合对应质量规则的距离或红移分布
+      parameters:
+      - *id006
+      - *id007
+      - *id008
+      - *id009
+      - *id010
+      - *id011
+      - *id012
+      - *id013
+      - *id014
+      - *id015
+      - *id016
+      - *id017
+      - *id018
+      - *id019
+      - name: field
+        in: query
+        required: true
+        schema:
+          type: string
+          enum:
+          - distance_mpc
+          - redshift
+      - name: bins
+        in: query
+        required: false
+        schema:
+          type: integer
+          enum:
+          - 20
+          - 40
+          - 80
+          default: 40
+      - name: scale
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - linear
+          - log10
+          default: linear
+      responses:
+        '200':
+          description: 查询成功，空结果仍为200
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HistogramResponse'
+        '404': *id001
+        '409': *id002
+        '422': *id003
+        '503': *id004
+        '500': *id005
+  /api/v1/galaxies/{object_id}:
+    get:
+      operationId: getGalaxy
+      summary: 单个对象的参数、质量和源行血缘
+      parameters:
+      - *id006
+      - name: object_id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+      responses:
+        '200':
+          description: 查询成功，空结果仍为200
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GalaxyDetailResponse'
+        '404': *id001
+        '409': *id002
+        '422': *id003
+        '503': *id004
+        '500': *id005
+  /api/v1/planets:
+    get:
+      operationId: listPlanets
+      summary: 按planet_id稳定排序的系外行星目录
+      parameters:
+      - *id006
+      - &id022
+        name: q
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 100
+        description: 对pl_name或hostname做安全文本搜索
+      - &id023
+        name: discoverymethod
+        in: query
+        required: false
+        schema:
+          type: string
+      - &id024
+        name: disc_year_min
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1900
+          maximum: 2200
+      - &id025
+        name: disc_year_max
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1900
+          maximum: 2200
+      - *id020
+      - *id021
+      responses:
+        '200':
+          description: 查询成功，空结果仍为200
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlanetListResponse'
+        '404': *id001
+        '409': *id002
+        '422': *id003
+        '503': *id004
+        '500': *id005
+  /api/v1/planets/scatter:
+    get:
+      operationId: getPlanetScatter
+      summary: 依据主规范资格条件生成全量筛选后的行星散点；最多20000点
+      parameters:
+      - *id006
+      - *id022
+      - *id023
+      - *id024
+      - *id025
+      - name: mode
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - radius_period
+          - mass_radius
+          default: radius_period
+      responses:
+        '200':
+          description: 查询成功，空结果仍为200
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScatterResponse'
+        '404': *id001
+        '409': *id002
+        '422': *id003
+        '503': *id004
+        '500': *id005
+  /api/v1/planets/discoveries:
+    get:
+      operationId: getPlanetDiscoveries
+      summary: 按人类发现年份与发现方法聚合，缺失年份单列
+      parameters:
+      - *id006
+      - *id022
+      - *id023
+      - *id024
+      - *id025
+      responses:
+        '200':
+          description: 查询成功，空结果仍为200
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DiscoveryResponse'
+        '404': *id001
+        '409': *id002
+        '422': *id003
+        '503': *id004
+        '500': *id005
+  /api/v1/planets/{planet_id}:
+    get:
+      operationId: getPlanet
+      summary: 行星参数与逐字段测量来源
+      parameters:
+      - *id006
+      - name: planet_id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+      responses:
+        '200':
+          description: 查询成功，空结果仍为200
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlanetDetailResponse'
+        '404': *id001
+        '409': *id002
+        '422': *id003
+        '503': *id004
+        '500': *id005
+  /api/v1/systems/{system_id}:
+    get:
+      operationId: getSystem
+      summary: 按hostname索引的已收录成员，轨道仅为示意
+      parameters:
+      - *id006
+      - name: system_id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+      responses:
+        '200':
+          description: 查询成功，空结果仍为200
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SystemResponse'
+        '404': *id001
+        '409': *id002
+        '422': *id003
+        '503': *id004
+        '500': *id005
+  /api/v1/lab/histogram:
+    get:
+      operationId: getLabHistogram
+      summary: 全目录默认质量子集的白名单单变量实验；字段与dataset不匹配返回422。首版不隐式继承其他页筛选。
+      parameters:
+      - *id006
+      - name: dataset
+        in: query
+        required: true
+        schema:
+          type: string
+          enum:
+          - galaxies
+          - planets
+      - name: field
+        in: query
+        required: true
+        schema:
+          type: string
+          enum:
+          - distance_mpc
+          - redshift
+          - stellar_mass_msun
+          - sfr_hybrid_msun_per_yr
+          - pl_rade
+          - pl_orbper
+          - pl_bmasse
+      - name: bins
+        in: query
+        required: false
+        schema:
+          type: integer
+          enum:
+          - 20
+          - 40
+          - 80
+          default: 40
+      - name: scale
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - linear
+          - log10
+          default: linear
+      responses:
+        '200':
+          description: 查询成功，空结果仍为200
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HistogramResponse'
+        '404': *id001
+        '409': *id002
+        '422': *id003
+        '503': *id004
+        '500': *id005
+  /api/v1/lab/mass-sfr:
+    get:
+      operationId: getMassSfr
+      summary: 全量合格记录的质量与SFR二维分箱，最多6400格
+      parameters:
+      - *id006
+      - *id007
+      - *id008
+      - *id009
+      - *id010
+      - *id011
+      - *id012
+      - *id013
+      - *id014
+      - *id015
+      - *id016
+      - *id017
+      - *id018
+      - *id019
+      - name: bins
+        in: query
+        required: false
+        schema:
+          type: integer
+          enum:
+          - 20
+          - 40
+          - 80
+          default: 40
+      responses:
+        '200':
+          description: 查询成功，空结果仍为200
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MassSfrResponse'
+        '404': *id001
+        '409': *id002
+        '422': *id003
+        '503': *id004
+        '500': *id005
+  /api/v1/pipeline/jobs:
+    get:
+      operationId: listJobs
+      summary: 真实本地任务元数据，不通过HTTP创建或执行任务
+      parameters:
+      - *id020
+      - *id021
+      responses:
+        '200':
+          description: 查询成功，空结果仍为200
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobsResponse'
+        '404': *id001
+        '409': *id002
+        '422': *id003
+        '503': *id004
+        '500': *id005
+  /api/v1/quality:
+    get:
+      operationId: getQuality
+      summary: 当前版本的行数守恒和字段质量报告
+      parameters:
+      - *id006
+      responses:
+        '200':
+          description: 查询成功，空结果仍为200
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QualityResponse'
+        '404': *id001
+        '409': *id002
+        '422': *id003
+        '503': *id004
+        '500': *id005
+  /api/v1/benchmarks:
+    get:
+      operationId: getBenchmarks
+      summary: 实际执行的性能实验，没有结果则返回空列表
+      parameters:
+      - *id006
+      responses:
+        '200':
+          description: 查询成功，空结果仍为200
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BenchmarkResponse'
+        '404': *id001
+        '409': *id002
+        '422': *id003
+        '503': *id004
+        '500': *id005
+components:
+  schemas:
+    Sampling:
+      type: object
+      properties:
+        method:
+          type: string
+        seed:
+          type: integer
+          minimum: 0
+        sample_size:
+          type: integer
+          minimum: 0
+        population_count:
+          type: integer
+          minimum: 0
+        strata:
+          type: array
+          items:
+            type: object
+            properties:
+              key:
+                type: string
+              population_count:
+                type: integer
+                minimum: 0
+              sample_size:
+                type: integer
+                minimum: 0
+            required:
+            - key
+            - population_count
+            - sample_size
+            additionalProperties: false
+      required:
+      - method
+      - seed
+      - sample_size
+      - population_count
+      additionalProperties: false
+    Meta:
+      type: object
+      properties:
+        release_id:
+          type:
+          - string
+          - 'null'
+        query_hash:
+          type: string
+        applied_filters:
+          type: object
+          additionalProperties: true
+        matched_count:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+          description: 单目录分析为匹配的规范记录数；跨目录overview和catalogs为null，分别在data报告各目录数量；任务列表按任务计数
+        returned_count:
+          type: integer
+          minimum: 0
+          description: 当前响应绘制格、点或列表项数量；不是总体数量
+        eligible_count:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+          description: 当前图表资格通过数量
+        excluded_count:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+        exclusion_reasons:
+          type: object
+          additionalProperties:
+            type: integer
+            minimum: 0
+          description: 各原因可重叠；excluded_count 为排除集合的去重计数
+        query_engine:
+          type: string
+          enum:
+          - gold
+          - silver
+          - metadata
+        elapsed_ms:
+          type: number
+        sampling:
+          anyOf:
+          - $ref: '#/components/schemas/Sampling'
+          - type: 'null'
+        warnings:
+          type: array
+          items:
+            type: string
+      required:
+      - release_id
+      - query_hash
+      - applied_filters
+      - matched_count
+      - returned_count
+      - query_engine
+      - elapsed_ms
+      - sampling
+      - warnings
+      additionalProperties: false
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+            request_id:
+              type: string
+            suggestion:
+              type:
+              - string
+              - 'null'
+          required:
+          - code
+          - message
+          - request_id
+          - suggestion
+          additionalProperties: false
+      required:
+      - error
+      additionalProperties: false
+    CatalogSnapshot:
+      type: object
+      properties:
+        dataset:
+          type: string
+          enum:
+          - ned_lvs
+          - exoplanets
+        snapshot_id:
+          type: string
+        source_version:
+          type:
+          - string
+          - 'null'
+        acquired_start_utc:
+          type: string
+          format: date-time
+        acquired_end_utc:
+          type: string
+          format: date-time
+        source_row_count:
+          type: integer
+          minimum: 0
+        silver_row_count:
+          type: integer
+          minimum: 0
+        source_size_bytes:
+          type: integer
+          minimum: 0
+        full_sha256:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+        source_url:
+          type: string
+          format: uri
+        fields:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              unit:
+                type:
+                - string
+                - 'null'
+              available:
+                type: boolean
+            required:
+            - name
+            - unit
+            - available
+            additionalProperties: false
+        coverage_notes:
+          type: array
+          items:
+            type: string
+      required:
+      - dataset
+      - snapshot_id
+      - source_version
+      - acquired_start_utc
+      - acquired_end_utc
+      - source_row_count
+      - silver_row_count
+      - source_size_bytes
+      - full_sha256
+      - source_url
+      - fields
+      - coverage_notes
+      additionalProperties: false
+    HealthData:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+          - ok
+          - degraded
+        data_ready:
+          type: boolean
+        active_release_id:
+          type:
+          - string
+          - 'null'
+      required:
+      - status
+      - data_ready
+      - active_release_id
+      additionalProperties: false
+    CatalogsData:
+      type: object
+      properties:
+        active_release_id:
+          type:
+          - string
+          - 'null'
+        data_ready:
+          type: boolean
+        snapshots:
+          type: array
+          items:
+            $ref: '#/components/schemas/CatalogSnapshot'
+      required:
+      - active_release_id
+      - data_ready
+      - snapshots
+      additionalProperties: false
+    OverviewData:
+      type: object
+      properties:
+        ned_source_record_count:
+          type: integer
+          minimum: 0
+        default_galaxy_count:
+          type: integer
+          minimum: 0
+        planet_count:
+          type: integer
+          minimum: 0
+        nonempty_host_count:
+          type: integer
+          minimum: 0
+        missing_host_count:
+          type: integer
+          minimum: 0
+        galaxy_snapshot_id:
+          type: string
+        planet_snapshot_id:
+          type: string
+        default_galaxy_filter:
+          type: string
+        last_successful_job_id:
+          type:
+          - string
+          - 'null'
+      required:
+      - ned_source_record_count
+      - default_galaxy_count
+      - planet_count
+      - nonempty_host_count
+      - missing_host_count
+      - galaxy_snapshot_id
+      - planet_snapshot_id
+      - default_galaxy_filter
+      - last_successful_job_id
+      additionalProperties: false
+    Lineage:
+      type: object
+      properties:
+        snapshot_id:
+          type: string
+        source_file_sha256:
+          type: string
+        source_row_index:
+          type: integer
+          minimum: 0
+          description: 零基源逻辑记录号
+        schema_version:
+          type: string
+      required:
+      - snapshot_id
+      - source_file_sha256
+      - source_row_index
+      - schema_version
+      additionalProperties: false
+    GalaxyRecord:
+      type: object
+      properties:
+        object_id:
+          type: string
+        object_name:
+          type: string
+        object_type:
+          type:
+          - string
+          - 'null'
+        ra_deg:
+          type:
+          - number
+          - 'null'
+        dec_deg:
+          type:
+          - number
+          - 'null'
+        redshift:
+          type:
+          - number
+          - 'null'
+        redshift_error:
+          type:
+          - number
+          - 'null'
+        redshift_technique:
+          type:
+          - string
+          - 'null'
+        redshift_unreliable:
+          type:
+          - boolean
+          - 'null'
+        redshift_flag_updated:
+          type:
+          - boolean
+          - 'null'
+        distance_mpc:
+          type:
+          - number
+          - 'null'
+        distance_error_mpc:
+          type:
+          - number
+          - 'null'
+        distance_method:
+          type:
+          - string
+          - 'null'
+        distance_kind:
+          const: catalog_luminosity_distance
+        stellar_mass_msun:
+          type:
+          - number
+          - 'null'
+        sfr_hybrid_msun_per_yr:
+          type:
+          - number
+          - 'null'
+        sfr_w4_msun_per_yr:
+          type:
+          - number
+          - 'null'
+        sfr_caution_flag:
+          type:
+          - boolean
+          - 'null'
+        sky_eligible:
+          type: boolean
+        distance_eligible:
+          type: boolean
+        quality_flags:
+          type: array
+          items:
+            type: string
+        lineage:
+          $ref: '#/components/schemas/Lineage'
+      required:
+      - object_id
+      - object_name
+      - object_type
+      - ra_deg
+      - dec_deg
+      - redshift
+      - redshift_error
+      - redshift_technique
+      - redshift_unreliable
+      - redshift_flag_updated
+      - distance_mpc
+      - distance_error_mpc
+      - distance_method
+      - distance_kind
+      - stellar_mass_msun
+      - sfr_hybrid_msun_per_yr
+      - sfr_w4_msun_per_yr
+      - sfr_caution_flag
+      - sky_eligible
+      - distance_eligible
+      - quality_flags
+      - lineage
+      additionalProperties: false
+    Measurement:
+      type: object
+      properties:
+        value:
+          type:
+          - number
+          - 'null'
+        unit:
+          type: string
+        error_upper:
+          type:
+          - number
+          - 'null'
+        error_lower:
+          type:
+          - number
+          - 'null'
+          description: 保留源 err2 符号
+        limit_flag:
+          type:
+          - integer
+          - 'null'
+        limit_kind:
+          type: string
+          enum:
+          - measurement
+          - upper
+          - lower
+          - unknown
+        origin:
+          type: string
+          enum:
+          - literature
+          - calculated
+          - unknown
+        reference_text:
+          type:
+          - string
+          - 'null'
+        reference_url:
+          type:
+          - string
+          - 'null'
+          format: uri
+        provenance:
+          type:
+          - string
+          - 'null'
+      required:
+      - value
+      - unit
+      - error_upper
+      - error_lower
+      - limit_flag
+      - limit_kind
+      - origin
+      - reference_text
+      - reference_url
+      - provenance
+      additionalProperties: false
+    PlanetRecord:
+      type: object
+      properties:
+        planet_id:
+          type: string
+        pl_name:
+          type: string
+        hostname:
+          type:
+          - string
+          - 'null'
+        system_id:
+          type:
+          - string
+          - 'null'
+        discoverymethod:
+          type:
+          - string
+          - 'null'
+        disc_year:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+        pl_controv_flag:
+          type:
+          - integer
+          - 'null'
+        sy_pnum:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+        sy_snum:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+        cb_flag:
+          type:
+          - integer
+          - 'null'
+        ra_deg:
+          type:
+          - number
+          - 'null'
+        dec_deg:
+          type:
+          - number
+          - 'null'
+        parameters:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/Measurement'
+          description: 以原字段名索引，例如 pl_rade/pl_orbper/pl_bmasse/sy_dist；单位与来源由每项保存
+        quality_flags:
+          type: array
+          items:
+            type: string
+        lineage:
+          $ref: '#/components/schemas/Lineage'
+      required:
+      - planet_id
+      - pl_name
+      - hostname
+      - system_id
+      - discoverymethod
+      - disc_year
+      - pl_controv_flag
+      - sy_pnum
+      - sy_snum
+      - cb_flag
+      - ra_deg
+      - dec_deg
+      - parameters
+      - quality_flags
+      - lineage
+      additionalProperties: false
+    SystemData:
+      type: object
+      properties:
+        system_id:
+          type: string
+        hostname:
+          type: string
+        index_basis:
+          const: archive_hostname
+        known_member_count:
+          type: integer
+          minimum: 0
+        multiple_star_system:
+          type:
+          - boolean
+          - 'null'
+        orbit_layout_kind:
+          type: string
+          enum:
+          - schematic
+          - membership_only
+        layout_disclaimer:
+          type: string
+        members:
+          type: array
+          items:
+            $ref: '#/components/schemas/PlanetRecord'
+      required:
+      - system_id
+      - hostname
+      - index_basis
+      - known_member_count
+      - multiple_star_system
+      - orbit_layout_kind
+      - layout_disclaimer
+      - members
+      additionalProperties: false
+    PageInfo:
+      type: object
+      properties:
+        page:
+          type: integer
+          minimum: 0
+        page_size:
+          type: integer
+          minimum: 0
+        total_items:
+          type: integer
+          minimum: 0
+        has_next:
+          type: boolean
+      required:
+      - page
+      - page_size
+      - total_items
+      - has_next
+      additionalProperties: false
+    GalaxyListData:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/GalaxyRecord'
+        pagination:
+          $ref: '#/components/schemas/PageInfo'
+      required:
+      - items
+      - pagination
+      additionalProperties: false
+    PlanetListData:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/PlanetRecord'
+        pagination:
+          $ref: '#/components/schemas/PageInfo'
+      required:
+      - items
+      - pagination
+      additionalProperties: false
+    SkyCell:
+      type: object
+      properties:
+        ra_bin:
+          type: integer
+          minimum: 0
+        dec_bin:
+          type: integer
+          minimum: 0
+        ra_left_deg:
+          type: number
+        ra_right_deg:
+          type: number
+        dec_low_deg:
+          type: number
+        dec_high_deg:
+          type: number
+        count:
+          type: integer
+          minimum: 0
+        solid_angle_deg2:
+          type: number
+        density_deg2:
+          type:
+          - number
+          - 'null'
+          description: clipped=true 时必须为null
+        clipped:
+          type: boolean
+      required:
+      - ra_bin
+      - dec_bin
+      - ra_left_deg
+      - ra_right_deg
+      - dec_low_deg
+      - dec_high_deg
+      - count
+      - solid_angle_deg2
+      - density_deg2
+      - clipped
+      additionalProperties: false
+    SkyPoint:
+      type: object
+      properties:
+        object_id:
+          type: string
+        ra_deg:
+          type: number
+        dec_deg:
+          type: number
+        distance_mpc:
+          type:
+          - number
+          - 'null'
+      required:
+      - object_id
+      - ra_deg
+      - dec_deg
+      - distance_mpc
+      additionalProperties: false
+    SkyData:
+      type: object
+      properties:
+        representation:
+          type: string
+          enum:
+          - cells
+          - points
+        grid_level:
+          type:
+          - string
+          - 'null'
+          enum:
+          - L0
+          - L1
+          - L2
+          - null
+        n_ra:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+        n_sin_dec:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+        coordinate_frame:
+          type: string
+          description: 源赤道坐标框架说明，NED-LVS采用J2000元数据
+        projection:
+          const: ra_sin_dec_equal_area
+        cells:
+          type: array
+          items:
+            $ref: '#/components/schemas/SkyCell'
+        points:
+          type: array
+          items:
+            $ref: '#/components/schemas/SkyPoint'
+      required:
+      - representation
+      - grid_level
+      - n_ra
+      - n_sin_dec
+      - coordinate_frame
+      - projection
+      - cells
+      - points
+      additionalProperties: false
+      description: cells与points仅所选representation对应数组非空。auto在点数预算外返回聚合格；points超预算返回422，不静默截断。
+    HistogramBucket:
+      type: object
+      properties:
+        left:
+          type: number
+        right:
+          type: number
+        right_inclusive:
+          type: boolean
+        count:
+          type: integer
+          minimum: 0
+      required:
+      - left
+      - right
+      - right_inclusive
+      - count
+      additionalProperties: false
+    HistogramData:
+      type: object
+      properties:
+        dataset:
+          type: string
+          enum:
+          - galaxies
+          - planets
+        field:
+          type: string
+        unit:
+          type: string
+        scale:
+          type: string
+          enum:
+          - linear
+          - log10
+        buckets:
+          type: array
+          items:
+            $ref: '#/components/schemas/HistogramBucket'
+        eligible_count:
+          type: integer
+          minimum: 0
+        minimum:
+          type:
+          - number
+          - 'null'
+        maximum:
+          type:
+          - number
+          - 'null'
+        median:
+          type:
+          - number
+          - 'null'
+      required:
+      - dataset
+      - field
+      - unit
+      - scale
+      - buckets
+      - eligible_count
+      - minimum
+      - maximum
+      - median
+      additionalProperties: false
+      description: log10表示分箱空间；桶边界仍返回原始单位。全空时buckets为空，统计值为null。
+    ScatterPoint:
+      type: object
+      properties:
+        planet_id:
+          type: string
+        pl_name:
+          type: string
+        system_id:
+          type:
+          - string
+          - 'null'
+        x:
+          type: number
+        y:
+          type: number
+        discoverymethod:
+          type:
+          - string
+          - 'null'
+        x_origin:
+          type: string
+          enum:
+          - literature
+          - calculated
+          - unknown
+        y_origin:
+          type: string
+          enum:
+          - literature
+          - calculated
+          - unknown
+      required:
+      - planet_id
+      - pl_name
+      - system_id
+      - x
+      - y
+      - discoverymethod
+      - x_origin
+      - y_origin
+      additionalProperties: false
+    ScatterData:
+      type: object
+      properties:
+        mode:
+          type: string
+          enum:
+          - radius_period
+          - mass_radius
+        x_field:
+          type: string
+        y_field:
+          type: string
+        x_unit:
+          type: string
+        y_unit:
+          type: string
+        axis_scale:
+          const: log10
+        points:
+          type: array
+          items:
+            $ref: '#/components/schemas/ScatterPoint'
+      required:
+      - mode
+      - x_field
+      - y_field
+      - x_unit
+      - y_unit
+      - axis_scale
+      - points
+      additionalProperties: false
+      description: 'radius_period: x=pl_orbper,y=pl_rade; mass_radius: x=pl_bmasse,y=pl_rade。资格条件由主规范8.4固定。超过预算返回422，不默认抽样。'
+    DiscoveryData:
+      type: object
+      properties:
+        groups:
+          type: array
+          items:
+            type: object
+            properties:
+              year:
+                type:
+                - integer
+                - 'null'
+                minimum: 0
+              method:
+                type:
+                - string
+                - 'null'
+              planet_count:
+                type: integer
+                minimum: 0
+            required:
+            - year
+            - method
+            - planet_count
+            additionalProperties: false
+        year_meaning:
+          const: human_discovery_year
+      required:
+      - groups
+      - year_meaning
+      additionalProperties: false
+    MassSfrData:
+      type: object
+      properties:
+        x_field:
+          const: stellar_mass_msun
+        y_field:
+          const: sfr_hybrid_msun_per_yr
+        x_unit:
+          const: solar_mass
+        y_unit:
+          const: solar_mass_per_year
+        axis_scale:
+          const: log10
+        cells:
+          type: array
+          items:
+            type: object
+            properties:
+              x_log10_left:
+                type: number
+              x_log10_right:
+                type: number
+              y_log10_left:
+                type: number
+              y_log10_right:
+                type: number
+              count:
+                type: integer
+                minimum: 0
+            required:
+            - x_log10_left
+            - x_log10_right
+            - y_log10_left
+            - y_log10_right
+            - count
+            additionalProperties: false
+        eligible_count:
+          type: integer
+          minimum: 0
+      required:
+      - x_field
+      - y_field
+      - x_unit
+      - y_unit
+      - axis_scale
+      - cells
+      - eligible_count
+      additionalProperties: false
+    Job:
+      type: object
+      properties:
+        job_id:
+          type: string
+        source:
+          type: string
+          enum:
+          - ned_lvs
+          - exoplanets
+          - pipeline
+        stage:
+          type: string
+          enum:
+          - queued
+          - discovering
+          - downloading
+          - validating
+          - parsing
+          - transforming
+          - aggregating
+          - publishing
+          - succeeded
+          - failed
+          - cancelled
+        started_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        finished_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        downloaded_bytes:
+          type: integer
+          minimum: 0
+        expected_bytes:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+        processed_rows:
+          type: integer
+          minimum: 0
+        expected_rows:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+        attempt_count:
+          type: integer
+          minimum: 0
+        error_summary:
+          type:
+          - string
+          - 'null'
+        release_id:
+          type:
+          - string
+          - 'null'
+      required:
+      - job_id
+      - source
+      - stage
+      - started_at
+      - finished_at
+      - downloaded_bytes
+      - expected_bytes
+      - processed_rows
+      - expected_rows
+      - attempt_count
+      - error_summary
+      - release_id
+      additionalProperties: false
+    JobsData:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Job'
+        pagination:
+          $ref: '#/components/schemas/PageInfo'
+      required:
+      - items
+      - pagination
+      additionalProperties: false
+    QualityData:
+      type: object
+      properties:
+        datasets:
+          type: array
+          items:
+            type: object
+            properties:
+              dataset:
+                type: string
+                enum:
+                - galaxies
+                - planets
+              input_rows:
+                type: integer
+                minimum: 0
+              structural_rejected:
+                type: integer
+                minimum: 0
+              duplicates_removed:
+                type: integer
+                minimum: 0
+              key_conflicts_quarantined:
+                type: integer
+                minimum: 0
+              silver_rows:
+                type: integer
+                minimum: 0
+              row_conservation_passed:
+                type: boolean
+              field_quality:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    field:
+                      type: string
+                    missing_count:
+                      type: integer
+                      minimum: 0
+                    invalid_count:
+                      type: integer
+                      minimum: 0
+                    limit_count:
+                      type: integer
+                      minimum: 0
+                    unknown_quality_count:
+                      type: integer
+                      minimum: 0
+                  required:
+                  - field
+                  - missing_count
+                  - invalid_count
+                  - limit_count
+                  - unknown_quality_count
+                  additionalProperties: false
+              eligibility_counts:
+                type: object
+                additionalProperties:
+                  type: integer
+                  minimum: 0
+            required:
+            - dataset
+            - input_rows
+            - structural_rejected
+            - duplicates_removed
+            - key_conflicts_quarantined
+            - silver_rows
+            - row_conservation_passed
+            - field_quality
+            - eligibility_counts
+            additionalProperties: false
+      required:
+      - datasets
+      additionalProperties: false
+    BenchmarkData:
+      type: object
+      properties:
+        runs:
+          type: array
+          items:
+            type: object
+            properties:
+              run_id:
+                type: string
+              executed_at:
+                type: string
+                format: date-time
+              release_id:
+                type: string
+              hardware:
+                type: string
+              software:
+                type: object
+                additionalProperties:
+                  type: string
+              record_count:
+                type: integer
+                minimum: 0
+              query_definition:
+                type: string
+              results_equal:
+                type: boolean
+              cache_label:
+                type: string
+              measurements:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    engine:
+                      type: string
+                      enum:
+                      - raw_fits
+                      - silver_parquet
+                      - gold_parquet
+                      - api
+                    repetitions:
+                      type: integer
+                      minimum: 0
+                    median_ms:
+                      type: number
+                    p95_ms:
+                      type:
+                      - number
+                      - 'null'
+                    peak_memory_bytes:
+                      type:
+                      - integer
+                      - 'null'
+                      minimum: 0
+                  required:
+                  - engine
+                  - repetitions
+                  - median_ms
+                  - p95_ms
+                  - peak_memory_bytes
+                  additionalProperties: false
+            required:
+            - run_id
+            - executed_at
+            - release_id
+            - hardware
+            - software
+            - record_count
+            - query_definition
+            - results_equal
+            - cache_label
+            - measurements
+            additionalProperties: false
+      required:
+      - runs
+      additionalProperties: false
+      description: 尚未测试时runs=[]，不能返回预置加速倍数。
+    HealthResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/HealthData'
+        meta:
+          $ref: '#/components/schemas/Meta'
+      required:
+      - data
+      - meta
+      additionalProperties: false
+    CatalogsResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/CatalogsData'
+        meta:
+          $ref: '#/components/schemas/Meta'
+      required:
+      - data
+      - meta
+      additionalProperties: false
+    OverviewResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/OverviewData'
+        meta:
+          $ref: '#/components/schemas/Meta'
+      required:
+      - data
+      - meta
+      additionalProperties: false
+    SystemResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/SystemData'
+        meta:
+          $ref: '#/components/schemas/Meta'
+      required:
+      - data
+      - meta
+      additionalProperties: false
+    GalaxyListResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/GalaxyListData'
+        meta:
+          $ref: '#/components/schemas/Meta'
+      required:
+      - data
+      - meta
+      additionalProperties: false
+    PlanetListResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/PlanetListData'
+        meta:
+          $ref: '#/components/schemas/Meta'
+      required:
+      - data
+      - meta
+      additionalProperties: false
+    SkyResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/SkyData'
+        meta:
+          $ref: '#/components/schemas/Meta'
+      required:
+      - data
+      - meta
+      additionalProperties: false
+    HistogramResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/HistogramData'
+        meta:
+          $ref: '#/components/schemas/Meta'
+      required:
+      - data
+      - meta
+      additionalProperties: false
+    ScatterResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/ScatterData'
+        meta:
+          $ref: '#/components/schemas/Meta'
+      required:
+      - data
+      - meta
+      additionalProperties: false
+    DiscoveryResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/DiscoveryData'
+        meta:
+          $ref: '#/components/schemas/Meta'
+      required:
+      - data
+      - meta
+      additionalProperties: false
+    MassSfrResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/MassSfrData'
+        meta:
+          $ref: '#/components/schemas/Meta'
+      required:
+      - data
+      - meta
+      additionalProperties: false
+    JobsResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/JobsData'
+        meta:
+          $ref: '#/components/schemas/Meta'
+      required:
+      - data
+      - meta
+      additionalProperties: false
+    QualityResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/QualityData'
+        meta:
+          $ref: '#/components/schemas/Meta'
+      required:
+      - data
+      - meta
+      additionalProperties: false
+    BenchmarkResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/BenchmarkData'
+        meta:
+          $ref: '#/components/schemas/Meta'
+      required:
+      - data
+      - meta
+      additionalProperties: false
+    GalaxyDetailResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/GalaxyRecord'
+        meta:
+          $ref: '#/components/schemas/Meta'
+      required:
+      - data
+      - meta
+      additionalProperties: false
+    PlanetDetailResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/PlanetRecord'
+        meta:
+          $ref: '#/components/schemas/Meta'
+      required:
+      - data
+      - meta
+      additionalProperties: false
+x-design-status: specification-only-not-implemented
+x-performance-targets-not-measurements:
+  max_sky_cells: 5000
+  max_points: 20000
+  default_page_size: 50
+  max_page_size: 200
+x-scientific-contract:
+  separate_catalog_counts: true
+  unknown_quality_is_not_false: true
+  clipped_cell_density_is_null: true
+  no_synthetic_fallback: true
+  planet_id: 'sha256(nea:planet: + original pl_name)'
+  system_id: 'sha256(nea:host: + nonempty original hostname)'
+  object_id: 'sha256(ned:object: + cleaned original objname)'

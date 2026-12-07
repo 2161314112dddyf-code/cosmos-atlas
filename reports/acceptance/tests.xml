@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="16" time="35.712" timestamp="2026-10-26T16:44:30.260016+08:00" hostname="KingCrimson"><testcase classname="tests.test_core" name="test_fits_endian_null_logical_and_zero_preserved" time="0.533" /><testcase classname="tests.test_core" name="test_corrupt_fits_rejected" time="0.005" /><testcase classname="tests.test_core" name="test_api_validation_and_empty_state" time="0.292" /><testcase classname="tests.test_core" name="test_silver_queries_boundaries" time="0.067" /><testcase classname="tests.test_core" name="test_reflink_is_plain_and_allowlisted" time="0.001" /><testcase classname="tests.test_core" name="test_system_counts_members_not_repeated_catalog_total" time="0.039"><failure message="AssertionError: {&quot;error&quot;:{&quot;code&quot;:&quot;INVALID_FILTER&quot;,&quot;message&quot;:&quot;system_id 不符合接口约束&quot;,&quot;suggestion&quot;:null,&quot;request_id&quot;:&quot;d1fde0c94c874d348de7dc0d585c7663&quot;}}&#10;assert 422 == 200&#10; +  where 422 = &lt;Response [422 Unprocessable Entity]&gt;.status_code">tmp_path = WindowsPath('D:/1/nasa/.runtime/pytest-full-release/test_system_counts_members_not0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000002951179DFD0&gt;
+
+    def test_system_counts_members_not_repeated_catalog_total(tmp_path,monkeypatch):
+        import backend.app.query as query
+        import backend.app.main as main
+        import pyarrow as pa
+        folder=tmp_path/'planets';folder.mkdir()
+        rows=[dict(planet_id='a',pl_name='Host b',hostname='Host',system_id='host',sy_pnum=3,sy_snum=2,
+                   pl_orbsmax=None,pl_orbper=10.0,pl_rade=1.2,pl_radelim=1,pl_radeerr1=.3,pl_radeerr2=-.2,pl_orbeccen=None),
+              dict(planet_id='b',pl_name='Host c',hostname='Host',system_id='host',sy_pnum=3,sy_snum=2,
+                   pl_orbsmax=None,pl_orbper=20.0,pl_rade=None,pl_radelim=None,pl_radeerr1=None,pl_radeerr2=None,pl_orbeccen=None)]
+        for i,row in enumerate(rows):row.update(source_snapshot_id='fixture',source_file_sha256='0'*64,source_row_index=i)
+        pq.write_table(pa.Table.from_pylist(rows),folder/'part.parquet')
+        monkeypatch.setattr(query,'DATA',tmp_path)
+        monkeypatch.setattr(main,'release',lambda _:dict(datasets={'planets':{'silver_path':'planets'}}))
+        response=TestClient(main.app).get('/api/v1/systems/host',params={'release_id':'fixture'})
+&gt;       assert response.status_code==200,response.text
+E       AssertionError: {"error":{"code":"INVALID_FILTER","message":"system_id 不符合接口约束","suggestion":null,"request_id":"d1fde0c94c874d348de7dc0d585c7663"}}
+E       assert 422 == 200
+E        +  where 422 = &lt;Response [422 Unprocessable Entity]&gt;.status_code
+
+tests\test_core.py:94: AssertionError</failure></testcase><testcase classname="tests.test_core" name="test_published_api_contract_if_available" time="4.811" /><testcase classname="tests.test_exploration" name="test_crawl_parser_allowlist_and_evidence_rows" time="0.121" /><testcase classname="tests.test_exploration" name="test_real_crawl_workflow_retry_dedup_and_saved_html" time="0.084" /><testcase classname="tests.test_exploration" name="test_robots_block_is_not_reported_as_success" time="0.010" /><testcase classname="tests.test_exploration" name="test_crawler_read_endpoint_has_no_network_side_effects" time="0.018" /><testcase classname="tests.test_exploration" name="test_observatory_full_statistics_and_bounded_sample" time="3.553" /><testcase classname="tests.test_exploration" name="test_interrupted_crawl_can_be_restarted" time="0.022" /><testcase classname="tests.test_spark_semantics" name="test_galaxy_quality_tristate_and_distance_methods" time="20.452" /><testcase classname="tests.test_spark_semantics" name="test_conflicting_sfr_alias_blocks" time="1.082" /><testcase classname="tests.test_spark_semantics" name="test_planet_limits_origin_mass_provenance_and_empty_host" time="3.594" /></testsuite></testsuites>

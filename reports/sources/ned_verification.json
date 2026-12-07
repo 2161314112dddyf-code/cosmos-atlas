@@ -1,0 +1,444 @@
+{
+  "verified_at": "2026-10-26T03:41:56.314692+00:00",
+  "method": "Read prefix of ongoing official full download; prefix only",
+  "headers": {
+    "url": "https://ned.ipac.caltech.edu/NED::LVS/fits/Current/",
+    "date": "Mon, 26 Oct 2026 03:32:14 GMT",
+    "server": "Apache",
+    "last-modified": "Tue, 21 Apr 2026 18:00:32 GMT",
+    "accept-ranges": "bytes",
+    "content-length": "1194949440",
+    "cache-control": "max-age=259200",
+    "expires": "Thu, 29 Oct 2026 03:32:14 GMT",
+    "content-disposition": "attachment; filename=NEDLVS_20260424.fits",
+    "content-type": "image/fits",
+    "keep-alive": "timeout=10, max=99",
+    "connection": "Keep-Alive"
+  },
+  "prefix_bytes": 65536,
+  "prefix_sha256_not_full_file_hash": "f31be7ece3de6194e38eb196d9adb06748433f673a8b587ad1c604a3230ecf45",
+  "source_version": "2026-04-24",
+  "declared_source_rows": 2103732,
+  "columns": [
+    {
+      "name": "objname",
+      "unit": null,
+      "format": "30A"
+    },
+    {
+      "name": "ra",
+      "unit": "deg",
+      "format": "D"
+    },
+    {
+      "name": "dec",
+      "unit": "deg",
+      "format": "D"
+    },
+    {
+      "name": "objtype",
+      "unit": null,
+      "format": "6A"
+    },
+    {
+      "name": "z",
+      "unit": null,
+      "format": "E"
+    },
+    {
+      "name": "z_unc",
+      "unit": null,
+      "format": "E"
+    },
+    {
+      "name": "z_tech",
+      "unit": null,
+      "format": "4A"
+    },
+    {
+      "name": "z_qual",
+      "unit": null,
+      "format": "L"
+    },
+    {
+      "name": "z_qual_flag",
+      "unit": null,
+      "format": "L"
+    },
+    {
+      "name": "z_refcode",
+      "unit": null,
+      "format": "19A"
+    },
+    {
+      "name": "ziDist",
+      "unit": "Mpc",
+      "format": "D"
+    },
+    {
+      "name": "ziDist_unc",
+      "unit": "Mpc",
+      "format": "D"
+    },
+    {
+      "name": "ziDist_method",
+      "unit": null,
+      "format": "30A"
+    },
+    {
+      "name": "ziDist_indicator",
+      "unit": null,
+      "format": "1A"
+    },
+    {
+      "name": "ziDist_refcode",
+      "unit": null,
+      "format": "19A"
+    },
+    {
+      "name": "DistMpc",
+      "unit": "Mpc",
+      "format": "E"
+    },
+    {
+      "name": "DistMpc_unc",
+      "unit": "Mpc",
+      "format": "E"
+    },
+    {
+      "name": "DistMpc_method",
+      "unit": null,
+      "format": "30A"
+    },
+    {
+      "name": "Diam",
+      "unit": "arcsec",
+      "format": "E"
+    },
+    {
+      "name": "Diam_ra",
+      "unit": "deg",
+      "format": "D"
+    },
+    {
+      "name": "Diam_dec",
+      "unit": "deg",
+      "format": "D"
+    },
+    {
+      "name": "Diam_ba",
+      "unit": null,
+      "format": "E"
+    },
+    {
+      "name": "Diam_pa",
+      "unit": "deg",
+      "format": "E"
+    },
+    {
+      "name": "Diam_survey",
+      "unit": null,
+      "format": "5A"
+    },
+    {
+      "name": "Diam_filt",
+      "unit": null,
+      "format": "2A"
+    },
+    {
+      "name": "Diam_refcode",
+      "unit": null,
+      "format": "19A"
+    },
+    {
+      "name": "Diam_qual",
+      "unit": null,
+      "format": "L"
+    },
+    {
+      "name": "ebv",
+      "unit": "mag",
+      "format": "E"
+    },
+    {
+      "name": "A_FUV_MWext",
+      "unit": "mag",
+      "format": "E"
+    },
+    {
+      "name": "A_NUV_MWext",
+      "unit": "mag",
+      "format": "E"
+    },
+    {
+      "name": "A_J_MWext",
+      "unit": "mag",
+      "format": "E"
+    },
+    {
+      "name": "A_H_MWext",
+      "unit": "mag",
+      "format": "E"
+    },
+    {
+      "name": "A_Ks_MWext",
+      "unit": "mag",
+      "format": "E"
+    },
+    {
+      "name": "A_W1_MWext",
+      "unit": "mag",
+      "format": "E"
+    },
+    {
+      "name": "A_W2_MWext",
+      "unit": "mag",
+      "format": "E"
+    },
+    {
+      "name": "A_W3_MWext",
+      "unit": "mag",
+      "format": "E"
+    },
+    {
+      "name": "A_W4_MWext",
+      "unit": "mag",
+      "format": "E"
+    },
+    {
+      "name": "m_FUV",
+      "unit": "mag",
+      "format": "E"
+    },
+    {
+      "name": "m_FUV_unc",
+      "unit": "mag",
+      "format": "E"
+    },
+    {
+      "name": "m_NUV",
+      "unit": "mag",
+      "format": "E"
+    },
+    {
+      "name": "m_NUV_unc",
+      "unit": "mag",
+      "format": "E"
+    },
+    {
+      "name": "Lum_FUV",
+      "unit": "erg s-1",
+      "format": "D"
+    },
+    {
+      "name": "Lum_FUV_unc",
+      "unit": "erg s-1",
+      "format": "D"
+    },
+    {
+      "name": "Lum_NUV",
+      "unit": "erg s-1",
+      "format": "D"
+    },
+    {
+      "name": "Lum_NUV_unc",
+      "unit": "erg s-1",
+      "format": "D"
+    },
+    {
+      "name": "GALEXphot",
+      "unit": null,
+      "format": "5A"
+    },
+    {
+      "name": "m_J",
+      "unit": "mag",
+      "format": "E"
+    },
+    {
+      "name": "m_J_unc",
+      "unit": "mag",
+      "format": "E"
+    },
+    {
+      "name": "m_H",
+      "unit": "mag",
+      "format": "E"
+    },
+    {
+      "name": "m_H_unc",
+      "unit": "mag",
+      "format": "E"
+    },
+    {
+      "name": "m_Ks",
+      "unit": "mag",
+      "format": "E"
+    },
+    {
+      "name": "m_Ks_unc",
+      "unit": "mag",
+      "format": "E"
+    },
+    {
+      "name": "Lum_J",
+      "unit": "erg s-1",
+      "format": "D"
+    },
+    {
+      "name": "Lum_J_unc",
+      "unit": "erg s-1",
+      "format": "D"
+    },
+    {
+      "name": "Lum_H",
+      "unit": "erg s-1",
+      "format": "D"
+    },
+    {
+      "name": "Lum_H_unc",
+      "unit": "erg s-1",
+      "format": "D"
+    },
+    {
+      "name": "Lum_Ks",
+      "unit": "erg s-1",
+      "format": "D"
+    },
+    {
+      "name": "Lum_Ks_unc",
+      "unit": "erg s-1",
+      "format": "D"
+    },
+    {
+      "name": "tMASSphot",
+      "unit": null,
+      "format": "5A"
+    },
+    {
+      "name": "m_W1",
+      "unit": "mag",
+      "format": "E"
+    },
+    {
+      "name": "m_W1_unc",
+      "unit": "mag",
+      "format": "E"
+    },
+    {
+      "name": "m_W2",
+      "unit": "mag",
+      "format": "E"
+    },
+    {
+      "name": "m_W2_unc",
+      "unit": "mag",
+      "format": "E"
+    },
+    {
+      "name": "m_W3",
+      "unit": "mag",
+      "format": "E"
+    },
+    {
+      "name": "m_W3_unc",
+      "unit": "mag",
+      "format": "E"
+    },
+    {
+      "name": "m_W4",
+      "unit": "mag",
+      "format": "E"
+    },
+    {
+      "name": "m_W4_unc",
+      "unit": "mag",
+      "format": "E"
+    },
+    {
+      "name": "Lum_W1",
+      "unit": "erg s-1",
+      "format": "D"
+    },
+    {
+      "name": "Lum_W1_unc",
+      "unit": "erg s-1",
+      "format": "D"
+    },
+    {
+      "name": "Lum_W2",
+      "unit": "erg s-1",
+      "format": "D"
+    },
+    {
+      "name": "Lum_W2_unc",
+      "unit": "erg s-1",
+      "format": "D"
+    },
+    {
+      "name": "Lum_W3",
+      "unit": "erg s-1",
+      "format": "D"
+    },
+    {
+      "name": "Lum_W3_unc",
+      "unit": "erg s-1",
+      "format": "D"
+    },
+    {
+      "name": "Lum_W4",
+      "unit": "erg s-1",
+      "format": "D"
+    },
+    {
+      "name": "Lum_W4_unc",
+      "unit": "erg s-1",
+      "format": "D"
+    },
+    {
+      "name": "WISEphot",
+      "unit": null,
+      "format": "5A"
+    },
+    {
+      "name": "SFR_W4",
+      "unit": "solMass yr-1",
+      "format": "D"
+    },
+    {
+      "name": "SFR_W4_unc",
+      "unit": "solMass yr-1",
+      "format": "D"
+    },
+    {
+      "name": "SFR_hybrid",
+      "unit": "solMass yr-1",
+      "format": "D"
+    },
+    {
+      "name": "SFR_hybrid_unc",
+      "unit": "solMass yr-1",
+      "format": "D"
+    },
+    {
+      "name": "ET_flag",
+      "unit": null,
+      "format": "L"
+    },
+    {
+      "name": "Mstar",
+      "unit": "solMass",
+      "format": "D"
+    },
+    {
+      "name": "Mstar_unc",
+      "unit": "solMass",
+      "format": "D"
+    },
+    {
+      "name": "MLratio",
+      "unit": "solMass erg-1 s-1",
+      "format": "E"
+    }
+  ]
+}
